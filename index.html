@@ -3,42 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AU Home Loan Platform — Multi-Facility & Multi-Security Prototype</title>
+  <title>NAB Home Loan Origination — Multi-Facility & Multi-Security Prototype</title>
   <style>
     :root {
-      --navy: #0f2537;
-      --blue: #1d5fa7;
-      --blue-light: #e8f1fb;
-      --green: #137333;
-      --green-bg: #e6f4ea;
-      --amber: #b06000;
-      --amber-bg: #fef7e0;
-      --red: #c5221f;
-      --red-bg: #fce8e6;
-      --bg: #f4f6f9;
+      /* NAB Brand Palette */
+      --nab-black: #000000;
+      --nab-charcoal: #1e1e1e;
+      --nab-dark: #2b2b2b;
+      --nab-red: #c80000;
+      --nab-red-hover: #a10000;
+      --nab-red-light: #fff2f2;
+      --nab-red-border: #f3c2c2;
+      --green: #167a3c;
+      --green-bg: #e7f6ed;
+      --amber: #9a5b00;
+      --amber-bg: #fff6e5;
+      --red-alert: #c80000;
+      --red-alert-bg: #fff0f0;
+      --bg: #f4f4f4;
       --card: #ffffff;
-      --border: #dce1e7;
-      --text: #1f2933;
-      --muted: #616e7c;
+      --border: #d8d8d8;
+      --text: #1e1e1e;
+      --muted: #595959;
     }
 
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
 
+    /* NAB Top Navigation Bar */
     header {
-      background: var(--navy);
+      background: var(--nab-black);
       color: #fff;
-      padding: 16px 28px;
+      padding: 0 28px;
+      height: 62px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      border-bottom: 3px solid var(--nab-red);
     }
-    header h1 { margin: 0; font-size: 18px; font-weight: 600; }
-    .app-id { font-size: 13px; background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 999px; }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nab-star {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nab-wordmark {
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+    .header-divider {
+      color: #666666;
+      font-weight: 300;
+    }
+    .app-id {
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--nab-dark);
+      border: 1px solid #444;
+      color: #f2f2f2;
+      padding: 5px 12px;
+      border-radius: 4px;
+    }
 
     .container { max-width: 1180px; margin: 24px auto; padding: 0 20px 60px; }
 
-    /* Stepper */
+    /* NAB Stepper */
     .stepper {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -47,17 +93,33 @@
     }
     .step-tab {
       background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-top: 4px solid #cccccc;
+      border-radius: 6px;
       padding: 14px 16px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .step-tab.active { border-color: var(--blue); background: var(--blue-light); }
-    .step-tab.completed { border-color: var(--green); }
-    .step-num { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
-    .step-tab.active .step-num { color: var(--blue); }
-    .step-title { font-size: 15px; font-weight: 600; margin-top: 2px; }
+    .step-tab:hover { border-color: #999999; }
+    .step-tab.active {
+      border-color: var(--nab-red);
+      border-top: 4px solid var(--nab-red);
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .step-tab.completed {
+      border-top: 4px solid var(--green);
+    }
+    .step-num {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+    .step-tab.active .step-num { color: var(--nab-red); }
+    .step-tab.completed .step-num { color: var(--green); }
+    .step-title { font-size: 15px; font-weight: 700; margin-top: 3px; color: var(--nab-charcoal); }
 
     /* Cards & Layout */
     .grid-2 { display: grid; grid-template-columns: 2.2fr 1fr; gap: 20px; align-items: start; }
@@ -66,44 +128,65 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 6px;
       padding: 20px;
       margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
     }
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+      border-bottom: 1px solid #e6e6e6;
+      padding-bottom: 11px;
       margin-bottom: 14px;
       gap: 10px;
     }
-    .card-header h2 { margin: 0; font-size: 16px; }
-    .card h2.plain { margin: 0 0 14px; font-size: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .card-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--nab-charcoal);
+    }
+    .card h2.plain {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--nab-charcoal);
+      border-bottom: 1px solid #e6e6e6;
+      padding-bottom: 11px;
+    }
 
     .sticky-sidebar { position: sticky; top: 20px; }
+    .sticky-sidebar .card {
+      border-top: 4px solid var(--nab-black);
+    }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .form-grid-3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 8px; align-items: end; margin-bottom: 8px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
-    label { font-size: 11px; font-weight: 600; color: var(--muted); }
+    label { font-size: 11px; font-weight: 700; color: var(--muted); }
     input, select {
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      padding: 9px 10px;
+      border: 1px solid #bfbfbf;
+      border-radius: 4px;
       font-size: 13px;
       width: 100%;
       background: #fff;
+      color: var(--text);
     }
-    input:focus, select:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+    input:focus, select:focus {
+      outline: 2px solid var(--nab-red);
+      border-color: var(--nab-red);
+    }
 
-    /* Multi-Entity Item Boxes (Securities & Facilities) */
+    /* Multi-Entity Item Boxes */
     .entity-card {
-      border: 1px solid #d0d7de;
-      background: #fafbfc;
-      border-radius: 8px;
+      border: 1px solid #d4d4d4;
+      border-left: 3px solid var(--nab-charcoal);
+      background: #fafafa;
+      border-radius: 4px;
       padding: 14px;
       margin-bottom: 12px;
     }
@@ -113,28 +196,29 @@
       align-items: center;
       margin-bottom: 10px;
       padding-bottom: 6px;
-      border-bottom: 1px solid #e5e9f0;
+      border-bottom: 1px solid #e5e5e5;
     }
-    .entity-title { font-size: 13px; font-weight: 700; color: var(--navy); }
+    .entity-title { font-size: 13px; font-weight: 700; color: var(--nab-charcoal); }
     .entity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     @media (max-width: 720px) { .entity-grid { grid-template-columns: 1fr; } }
 
     /* Summary & Badges */
-    .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #eef1f5; font-size: 13px; }
+    .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #efefef; font-size: 13px; }
     .metric-row:last-child { border-bottom: none; }
-    .metric-val { font-weight: 700; }
+    .metric-val { font-weight: 700; color: var(--nab-charcoal); }
 
     .badge {
       display: inline-block;
       padding: 3px 9px;
-      border-radius: 999px;
+      border-radius: 4px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
     }
-    .badge-blue { background: var(--blue-light); color: var(--blue); }
+    .badge-nab { background: var(--nab-red-light); color: var(--nab-red); border: 1px solid var(--nab-red-border); }
+    .badge-dark { background: #ebebeb; color: var(--nab-charcoal); }
     .badge-green { background: var(--green-bg); color: var(--green); }
     .badge-amber { background: var(--amber-bg); color: var(--amber); }
-    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-red { background: var(--red-alert-bg); color: var(--red-alert); }
 
     /* Checklist & Docs */
     .check-item {
@@ -144,78 +228,107 @@
       gap: 12px;
       padding: 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 4px;
       margin-bottom: 10px;
+      background: #ffffff;
     }
-    .check-item strong { display: block; font-size: 14px; }
+    .check-item strong { display: block; font-size: 14px; color: var(--nab-charcoal); }
     .check-item span { font-size: 12px; color: var(--muted); }
 
     .doc-actions { display: flex; align-items: center; gap: 8px; }
-    .file-pill { font-size: 11px; color: var(--blue); background: var(--blue-light); padding: 3px 8px; border-radius: 5px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .file-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--nab-charcoal);
+      background: #efefef;
+      border: 1px solid #d4d4d4;
+      padding: 3px 8px;
+      border-radius: 4px;
+      max-width: 160px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
-    /* Buttons */
+    /* NAB Buttons */
     .btn-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
     button {
       padding: 9px 16px;
-      border-radius: 6px;
+      border-radius: 4px;
       border: none;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s ease;
     }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-primary:hover { background: #174d8a; }
-    .btn-secondary { background: #e4e7eb; color: var(--text); }
+    .btn-primary { background: var(--nab-red); color: #fff; }
+    .btn-primary:hover { background: var(--nab-red-hover); }
+    .btn-secondary { background: #e6e6e6; color: var(--nab-charcoal); }
+    .btn-secondary:hover { background: #d6d6d6; }
+    .btn-dark { background: var(--nab-charcoal); color: #fff; }
+    .btn-dark:hover { background: #000000; }
     .btn-success { background: var(--green); color: #fff; }
-    .btn-danger { background: var(--red-bg); color: var(--red); padding: 5px 9px; font-size: 12px; }
-    .btn-small { padding: 6px 11px; font-size: 12px; }
+    .btn-danger { background: var(--red-alert-bg); color: var(--red-alert); border: 1px solid var(--nab-red-border); padding: 5px 9px; font-size: 12px; }
+    .btn-small { padding: 6px 12px; font-size: 12px; }
 
     .toggle-switch {
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 13px;
-      font-weight: 600;
-      color: var(--blue);
+      font-weight: 700;
+      color: var(--nab-red);
       cursor: pointer;
     }
-    .toggle-switch input { width: auto; cursor: pointer; }
+    .toggle-switch input { width: auto; cursor: pointer; accent-color: var(--nab-red); }
 
     .sub-box {
-      background: #f8fafc;
-      border: 1px dashed #cbd2d9;
-      border-radius: 8px;
+      background: #f9f9f9;
+      border: 1px solid #dcdcdc;
+      border-left: 3px solid var(--nab-red);
+      border-radius: 4px;
       padding: 14px;
       margin-top: 14px;
     }
-    .sub-box h3 { margin: 0 0 10px; font-size: 12px; color: var(--navy); text-transform: uppercase; letter-spacing: 0.4px; }
+    .sub-box h3 { margin: 0 0 10px; font-size: 12px; font-weight: 700; color: var(--nab-charcoal); text-transform: uppercase; letter-spacing: 0.4px; }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
     th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
-    th { background: #f8fafc; color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    th { background: #f2f2f2; color: var(--nab-charcoal); font-size: 11px; font-weight: 700; text-transform: uppercase; }
 
-    .hidden { display: none; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>AU Home Loan Platform <span style="font-weight:400; opacity:0.8; font-size:14px;">| CBA &amp; NAB Multi-Facility Standard</span></h1>
-  <div class="app-id">Application #HL-2026-8841</div>
+  <div class="brand-wrap">
+    <!-- NAB Seven-Point Star Emblem -->
+    <span class="nab-star" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,4 59,36 91,24 68,50 91,76 59,64 50,96 41,64 9,76 32,50 9,24 41,36" fill="#C80000"/>
+      </svg>
+    </span>
+    <h1>
+      <span class="nab-wordmark">nab</span>
+      <span class="header-divider">|</span>
+      <span>Home Loan Origination &amp; Fulfillment</span>
+    </h1>
+  </div>
+  <div class="app-id">Broker &amp; Banker Portal • #HL-2026-8841</div>
 </header>
 
 <div class="container">
-  <!-- 3-Stage Stepper -->
   <div class="stepper">
-    <div class="step-tab active" id="tab-1" onclick="goToStage(1)">
+    <div class="step-tab active" id="tab-1" role="button" tabindex="0">
       <div class="step-num">Stage 1</div>
       <div class="step-title">Application &amp; Deal Structuring</div>
     </div>
-    <div class="step-tab" id="tab-2" onclick="goToStage(2)">
+    <div class="step-tab" id="tab-2" role="button" tabindex="0">
       <div class="step-num">Stage 2</div>
       <div class="step-title">Origination &amp; Credit Assessment</div>
     </div>
-    <div class="step-tab" id="tab-3" onclick="goToStage(3)">
+    <div class="step-tab" id="tab-3" role="button" tabindex="0">
       <div class="step-num">Stage 3</div>
       <div class="step-title">Multi-Account Fulfillment &amp; PEXA</div>
     </div>
@@ -230,7 +343,7 @@
           <div class="card-header">
             <h2>1. Applicants &amp; Income Details</h2>
             <label class="toggle-switch">
-              <input type="checkbox" id="hasCoBorrower" onchange="toggleCoBorrower()" />
+              <input type="checkbox" id="hasCoBorrower" />
               + Add Co-Borrower
             </label>
           </div>
@@ -238,11 +351,11 @@
           <div class="form-grid">
             <div class="form-group">
               <label>Primary Applicant Name</label>
-              <input id="applicantName" type="text" value="Liam Mitchell" oninput="updateSummary()" />
+              <input id="applicantName" type="text" value="Liam Mitchell" />
             </div>
             <div class="form-group">
               <label>Primary Employment Type</label>
-              <select id="employmentType" onchange="updateSummary()">
+              <select id="employmentType">
                 <option value="PAYG Full-Time">PAYG Full-Time</option>
                 <option value="Self-Employed">Self-Employed (ABN)</option>
                 <option value="Contract">Fixed-Term Contract</option>
@@ -250,25 +363,24 @@
             </div>
             <div class="form-group">
               <label>Primary Gross Annual Base Income (AUD)</label>
-              <input id="annualIncome" type="number" value="165000" oninput="updateSummary()" />
+              <input id="annualIncome" type="number" value="165000" />
             </div>
             <div class="form-group">
               <label>Other Taxable Income (Bonus / Rental AUD)</label>
-              <input id="otherIncome" type="number" value="28000" oninput="updateSummary()" />
+              <input id="otherIncome" type="number" value="28000" />
             </div>
           </div>
 
-          <!-- Co-Borrower Sub-panel -->
           <div id="coBorrowerSection" class="sub-box hidden">
             <h3>Co-Borrower Details</h3>
             <div class="form-grid">
               <div class="form-group">
                 <label>Co-Borrower Full Name</label>
-                <input id="coName" type="text" value="Chloe Mitchell" oninput="updateSummary()" />
+                <input id="coName" type="text" value="Chloe Mitchell" />
               </div>
               <div class="form-group">
                 <label>Co-Borrower Employment Type</label>
-                <select id="coEmployment" onchange="updateSummary()">
+                <select id="coEmployment">
                   <option value="PAYG Full-Time">PAYG Full-Time</option>
                   <option value="PAYG Part-Time">PAYG Part-Time</option>
                   <option value="Self-Employed">Self-Employed (ABN)</option>
@@ -276,7 +388,7 @@
               </div>
               <div class="form-group">
                 <label>Co-Borrower Gross Annual Income (AUD)</label>
-                <input id="coIncome" type="number" value="110000" oninput="updateSummary()" />
+                <input id="coIncome" type="number" value="110000" />
               </div>
               <div class="form-group">
                 <label>Relationship to Primary Applicant</label>
@@ -295,15 +407,15 @@
           <div class="card-header">
             <h2>2. Security Properties (Multi-Security Collateral)</h2>
             <div style="display:flex; gap:8px; align-items:center;">
-              <select id="collateralStructure" onchange="updateSummary()" style="width:auto; font-weight:600;">
+              <select id="collateralStructure" style="width:auto; font-weight:600;">
                 <option value="Cross-Collateralised">Structure: Cross-Collateralised Pool</option>
                 <option value="Stand-Alone Securities">Structure: Stand-Alone Securities</option>
               </select>
-              <button type="button" class="btn-small btn-primary" onclick="addSecurity()">+ Add Security</button>
+              <button type="button" class="btn-small btn-dark" id="btnAddSecurity">+ Add Security</button>
             </div>
           </div>
           <p style="font-size:12px; color:var(--muted); margin-top:0;">
-            Capture one or multiple properties securing this application (e.g., new purchase + existing equity property).
+            Capture one or multiple properties securing this NAB home loan application (e.g., new purchase + existing equity property).
           </p>
           <div id="securityList"></div>
         </div>
@@ -311,11 +423,11 @@
         <!-- 3. Multi-Product / Split Loan Facilities -->
         <div class="card">
           <div class="card-header">
-            <h2>3. Loan Facilities / Product Splits (Multi-Product)</h2>
-            <button type="button" class="btn-small btn-primary" onclick="addFacility()">+ Add Loan Split</button>
+            <h2>3. NAB Loan Facilities / Product Splits (Multi-Product)</h2>
+            <button type="button" class="btn-small btn-dark" id="btnAddFacility">+ Add Loan Split</button>
           </div>
           <p style="font-size:12px; color:var(--muted); margin-top:0;">
-            Structure multiple loan accounts (e.g., Fixed + Variable with Offset, or Owner-Occupied vs. Investment purpose) and link each split to a security.
+            Structure multiple NAB loan accounts (e.g., Tailored Variable with 100% Offset + Fixed Rate split) and link each facility to a security.
           </p>
           <div id="facilityList"></div>
         </div>
@@ -326,19 +438,19 @@
           <div class="form-grid">
             <div class="form-group">
               <label>General Living Expenses (Groceries, Utilities, Transport)</label>
-              <input id="expLiving" type="number" value="2800" oninput="updateSummary()" />
+              <input id="expLiving" type="number" value="2800" />
             </div>
             <div class="form-group">
               <label>Property Rates, Strata &amp; Childcare Costs (Monthly)</label>
-              <input id="expHousing" type="number" value="750" oninput="updateSummary()" />
+              <input id="expHousing" type="number" value="750" />
             </div>
             <div class="form-group">
               <label>Private Health, Insurance &amp; Subscriptions (Monthly)</label>
-              <input id="expInsurance" type="number" value="480" oninput="updateSummary()" />
+              <input id="expInsurance" type="number" value="480" />
             </div>
             <div class="form-group">
               <label>Existing Non-Refinanced Debt Repayments (Monthly)</label>
-              <input id="expDebt" type="number" value="550" oninput="updateSummary()" />
+              <input id="expDebt" type="number" value="550" />
             </div>
           </div>
         </div>
@@ -352,15 +464,15 @@
           <div style="margin-bottom: 16px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
               <strong style="font-size:13px; color:var(--green);">Non-Security Assets (Savings, Super, Shares, Vehicles)</strong>
-              <button type="button" class="btn-small btn-secondary" onclick="addAssetRow()">+ Add Asset</button>
+              <button type="button" class="btn-small btn-secondary" id="btnAddAsset">+ Add Asset</button>
             </div>
             <div id="assetList"></div>
           </div>
 
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong style="font-size:13px; color:var(--red);">Liabilities (Credit Cards, Car Loans, HECS-HELP)</strong>
-              <button type="button" class="btn-small btn-secondary" onclick="addLiabilityRow()">+ Add Liability</button>
+              <strong style="font-size:13px; color:var(--nab-red);">Liabilities (Credit Cards, Car Loans, HECS-HELP)</strong>
+              <button type="button" class="btn-small btn-secondary" id="btnAddLiability">+ Add Liability</button>
             </div>
             <div id="liabilityList"></div>
           </div>
@@ -376,8 +488,8 @@
             </div>
             <div class="doc-actions">
               <span id="doc-name-id" class="file-pill hidden"></span>
-              <input type="file" id="file-id" class="hidden" onchange="handleFileUpload('id', this)" />
-              <button type="button" class="btn-small btn-secondary" id="btn-doc-id" onclick="document.getElementById('file-id').click()">Upload File</button>
+              <input type="file" id="file-id" class="hidden" />
+              <button type="button" class="btn-small btn-secondary" id="btn-doc-id">Upload File</button>
             </div>
           </div>
 
@@ -388,8 +500,8 @@
             </div>
             <div class="doc-actions">
               <span id="doc-name-income" class="file-pill hidden"></span>
-              <input type="file" id="file-income" class="hidden" onchange="handleFileUpload('income', this)" />
-              <button type="button" class="btn-small btn-secondary" id="btn-doc-income" onclick="document.getElementById('file-income').click()">Upload File</button>
+              <input type="file" id="file-income" class="hidden" />
+              <button type="button" class="btn-small btn-secondary" id="btn-doc-income">Upload File</button>
             </div>
           </div>
 
@@ -400,8 +512,8 @@
             </div>
             <div class="doc-actions">
               <span id="doc-name-bank" class="file-pill hidden"></span>
-              <input type="file" id="file-bank" class="hidden" onchange="handleFileUpload('bank', this)" />
-              <button type="button" class="btn-small btn-secondary" id="btn-doc-bank" onclick="document.getElementById('file-bank').click()">Upload File</button>
+              <input type="file" id="file-bank" class="hidden" />
+              <button type="button" class="btn-small btn-secondary" id="btn-doc-bank">Upload File</button>
             </div>
           </div>
 
@@ -412,13 +524,13 @@
             </div>
             <div class="doc-actions">
               <span id="doc-name-contract" class="file-pill hidden"></span>
-              <input type="file" id="file-contract" class="hidden" onchange="handleFileUpload('contract', this)" />
-              <button type="button" class="btn-small btn-secondary" id="btn-doc-contract" onclick="document.getElementById('file-contract').click()">Upload File</button>
+              <input type="file" id="file-contract" class="hidden" />
+              <button type="button" class="btn-small btn-secondary" id="btn-doc-contract">Upload File</button>
             </div>
           </div>
 
           <div class="btn-row">
-            <button type="button" class="btn-primary" onclick="goToStage(2)">Submit Multi-Facility Deal to Origination →</button>
+            <button type="button" class="btn-primary" id="btnSubmitToOrigination">Submit Multi-Facility Deal to Origination →</button>
           </div>
         </div>
       </div>
@@ -433,13 +545,13 @@
           <hr style="border:none; border-top:1px solid var(--border); margin:8px 0;" />
           <div class="metric-row"><span>Securities Count</span><span class="metric-val" id="sum-sec-count">2 Properties</span></div>
           <div class="metric-row"><span>Total Security Value</span><span class="metric-val" id="sum-prop">$1,800,000</span></div>
-          <div class="metric-row"><span>Security Structure</span><span id="sum-struct"><span class="badge badge-blue">Cross-Collateralised</span></span></div>
+          <div class="metric-row"><span>Security Structure</span><span id="sum-struct"><span class="badge badge-dark">Cross-Collateralised</span></span></div>
           <div class="metric-row"><span>Loan Facilities / Splits</span><span class="metric-val" id="sum-fac-count">2 Splits</span></div>
           <div class="metric-row"><span>Total Requested Borrowing</span><span class="metric-val" id="sum-loan">$1,180,000</span></div>
           <div class="metric-row"><span>Global / Aggregate LVR</span><span class="metric-val" id="sum-lvr">65.6%</span></div>
-          <div class="metric-row"><span>LMI Required?</span><span id="sum-lmi"><span class="badge badge-green">No (≤ 80% LVR)</span></span></div>
+          <div class="metric-row"><span>LMI Required?</span><span id="sum-lmi"><span class="badge badge-green">No (&le; 80% LVR)</span></span></div>
           <div class="metric-row"><span>Combined Monthly Repay</span><span class="metric-val" id="sum-repay">$7,160</span></div>
-          <div class="metric-row"><span>APRA Stress Repay (+3%)</span><span class="metric-val" id="sum-stress" style="color:var(--amber);">$9,620</span></div>
+          <div class="metric-row"><span>APRA Stress Repay (+3%)</span><span class="metric-val" id="sum-stress" style="color:var(--nab-red);">$9,620</span></div>
           <div class="metric-row"><span>Total DTI Ratio</span><span class="metric-val" id="sum-dti">6.3x</span></div>
           <hr style="border:none; border-top:1px solid var(--border); margin:8px 0;" />
           <div class="metric-row"><span>Net Non-Property Assets</span><span class="metric-val" id="sum-net">$307,000</span></div>
@@ -452,7 +564,7 @@
   <!-- STAGE 2: ORIGINATION -->
   <div id="stage-2" class="hidden">
     <div class="card">
-      <h2 class="plain">Risk, Legal &amp; Compliance Verification (Multi-Security &amp; Multi-Split)</h2>
+      <h2 class="plain">NAB Credit, Risk &amp; Compliance Verification (Multi-Security &amp; Multi-Split)</h2>
       <p style="font-size:13px; color:var(--muted); margin-top:0;">
         Credit assessment reviews individual security valuations, per-facility LVR/purpose, and aggregate APRA serviceability.
       </p>
@@ -472,7 +584,7 @@
           <strong>1. KYC / AML &amp; Identity Verification (All Applicants)</strong>
           <span>Driver's Licence &amp; Passport verified via DVS</span>
         </div>
-        <button type="button" class="btn-small btn-secondary" id="chk-kyc" onclick="toggleCheck('kyc')">Pending</button>
+        <button type="button" class="btn-small btn-secondary" id="chk-kyc">Pending</button>
       </div>
 
       <div class="check-item">
@@ -480,7 +592,7 @@
           <strong>2. Credit Bureau &amp; Responsible Lending (NCCP)</strong>
           <span>Equifax score check, liabilities audit &amp; HEM benchmark comparison</span>
         </div>
-        <button type="button" class="btn-small btn-secondary" id="chk-credit" onclick="toggleCheck('credit')">Pending</button>
+        <button type="button" class="btn-small btn-secondary" id="chk-credit">Pending</button>
       </div>
 
       <div class="check-item">
@@ -488,7 +600,7 @@
           <strong>3. APRA Aggregate Serviceability Stress Test (+3.0% Buffer)</strong>
           <span>Assessed across all loan splits at assessment rate against net monthly surplus</span>
         </div>
-        <button type="button" class="btn-small btn-secondary" id="chk-apra" onclick="toggleCheck('apra')">Pending</button>
+        <button type="button" class="btn-small btn-secondary" id="chk-apra">Pending</button>
       </div>
 
       <div class="check-item">
@@ -496,7 +608,7 @@
           <strong>4. Multi-Security Property Valuations &amp; Title Encumbrance Searches</strong>
           <span>CoreLogic AVM / Physical valuations &amp; mortgage priority checks across all securities</span>
         </div>
-        <button type="button" class="btn-small btn-secondary" id="chk-val" onclick="toggleCheck('val')">Pending</button>
+        <button type="button" class="btn-small btn-secondary" id="chk-val">Pending</button>
       </div>
 
       <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
@@ -505,8 +617,8 @@
           <span id="orig-status" class="badge badge-amber">In Assessment (0/4 Verified)</span>
         </div>
         <div class="btn-row" style="margin:0;">
-          <button type="button" class="btn-secondary" onclick="goToStage(1)">← Back to Capture</button>
-          <button type="button" class="btn-primary" id="btn-to-fulfill" onclick="goToStage(3)">Approve &amp; Move to Fulfillment →</button>
+          <button type="button" class="btn-secondary" id="btnBackToCapture">← Back to Capture</button>
+          <button type="button" class="btn-primary" id="btnApproveToFulfill">Approve &amp; Move to Fulfillment →</button>
         </div>
       </div>
     </div>
@@ -516,17 +628,17 @@
   <div id="stage-3" class="hidden">
     <div class="grid-2">
       <div class="card">
-        <h2 class="plain">Multi-Account Provisioning &amp; PEXA Settlement</h2>
+        <h2 class="plain">NAB Multi-Account Provisioning &amp; PEXA Settlement</h2>
         <p style="font-size:13px; color:var(--muted); margin-top:0;">
-          Core banking generates a separate loan account number for each split facility and links eligible variable accounts to 100% Offset.
+          NAB core banking provisions a separate BSB (082-001) &amp; loan account number for each split facility and links eligible variable accounts to 100% Offset.
         </p>
 
         <div id="fulfill-accounts-table" style="margin-bottom:16px;"></div>
 
         <div class="check-item">
           <div>
-            <strong>1. Master Loan Offer &amp; Multi-Security Mortgage Executed</strong>
-            <span>E-signed by all borrowers and guarantors/co-owners</span>
+            <strong>1. NAB Master Loan Offer &amp; Multi-Security Mortgage Executed</strong>
+            <span>E-signed via NAB Docs by all borrowers and guarantors/co-owners</span>
           </div>
           <span class="badge badge-green">Completed</span>
         </div>
@@ -539,8 +651,8 @@
         </div>
 
         <div class="btn-row">
-          <button type="button" class="btn-secondary" onclick="goToStage(2)">← Back to Origination</button>
-          <button type="button" class="btn-success" id="btn-settle" onclick="completeSettlement()">Complete Settlement &amp; Activate All Facilities</button>
+          <button type="button" class="btn-secondary" id="btnBackToOrigination">← Back to Origination</button>
+          <button type="button" class="btn-primary" id="btnSettle">Complete Settlement &amp; Activate All Facilities</button>
         </div>
       </div>
 
@@ -551,18 +663,18 @@
         <div class="metric-row"><span>Securities Registered</span><span class="metric-val" id="fulfill-sec-count">2 Properties</span></div>
         <div class="metric-row"><span>Accounts Provisioned</span><span class="metric-val" id="fulfill-fac-count">2 Loan Splits</span></div>
         <div class="metric-row"><span>Total Funded Amount</span><span class="metric-val" id="fulfill-total-loan">$1,180,000</span></div>
-        <div class="metric-row"><span>Settlement Channel</span><span class="metric-val">PEXA</span></div>
+        <div class="metric-row"><span>Settlement Channel</span><span class="metric-val">PEXA (NAB 082-001)</span></div>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-  const checks = { kyc: false, credit: false, apra: false, val: false };
-  const uploadedDocs = { id: null, income: null, bank: null, contract: null };
+document.addEventListener("DOMContentLoaded", function() {
+  var checks = { kyc: false, credit: false, apra: false, val: false };
+  var uploadedDocs = { id: null, income: null, bank: null, contract: null };
 
-  // Default Australian Multi-Security & Multi-Product Scenario
-  let securities = [
+  var securities = [
     {
       address: "42 Banksia St, Parramatta NSW 2150",
       tenure: "Torrens Title (Freehold)",
@@ -579,10 +691,10 @@
     }
   ];
 
-  let facilities = [
+  var facilities = [
     {
-      name: "Split 1 — Variable + 100% Offset",
-      product: "Standard Variable (6.19% p.a.)",
+      name: "Split 1 — NAB Tailored Variable + Offset",
+      product: "NAB Tailored Variable (6.19% p.a.)",
       rate: 6.19,
       purpose: "Owner-Occupied",
       repaymentType: "Principal & Interest",
@@ -592,8 +704,8 @@
       offset: true
     },
     {
-      name: "Split 2 — Fixed Investment",
-      product: "2-Year Fixed (5.99% p.a.)",
+      name: "Split 2 — NAB Fixed Rate Investment",
+      product: "NAB 2-Year Fixed (5.99% p.a.)",
       rate: 5.99,
       purpose: "Investment",
       repaymentType: "Interest Only (5 Yrs)",
@@ -604,87 +716,498 @@
     }
   ];
 
-  let assets = [
-    { type: "Savings / Deposit Account", desc: "CBA GoalSaver", value: 210000 },
-    { type: "Superannuation", desc: "AustralianSuper", value: 135000 }
+  var assets = [
+    { type: "Savings / Deposit Account", desc: "NAB Reward Saver", value: 210000 },
+    { type: "Superannuation", desc: "MLC MasterKey Super", value: 135000 }
   ];
 
-  let liabilities = [
+  var liabilities = [
     { type: "HECS-HELP Debt", lender: "ATO", balance: 28000 },
-    { type: "Credit Card", lender: "ANZ Rewards", balance: 10000 }
+    { type: "Credit Card", lender: "NAB Rewards Platinum", balance: 10000 }
   ];
+
+  function escHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
   function fmtAUD(n) {
     return "$" + Number(n || 0).toLocaleString("en-AU", { maximumFractionDigits: 0 });
   }
 
-  function calcMonthlyRepayment(amount, annualRatePct, termYears, repaymentType, bufferPct = 0) {
+  function calcMonthlyRepayment(amount, annualRatePct, termYears, repaymentType, bufferPct) {
+    bufferPct = bufferPct || 0;
     if (!amount || amount <= 0) return 0;
-    const effectiveRate = (annualRatePct + bufferPct) / 100;
-    // APRA standard: IO loans are stressed on P&I over remaining P&I term (e.g. 25 yrs)
-    if (repaymentType.startsWith("Interest Only") && bufferPct === 0) {
+    var effectiveRate = (annualRatePct + bufferPct) / 100;
+    if (repaymentType.indexOf("Interest Only") === 0 && bufferPct === 0) {
       return (amount * effectiveRate) / 12;
     }
-    const effectiveYears = repaymentType.startsWith("Interest Only") ? Math.max(termYears - 5, 1) : termYears;
-    const r = effectiveRate / 12;
-    const n = effectiveYears * 12;
+    var effectiveYears = repaymentType.indexOf("Interest Only") === 0 ? Math.max(termYears - 5, 1) : termYears;
+    var r = effectiveRate / 12;
+    var n = effectiveYears * 12;
     return amount * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
   }
 
-  function toggleCoBorrower() {
-    const isChecked = document.getElementById("hasCoBorrower").checked;
-    document.getElementById("coBorrowerSection").classList.toggle("hidden", !isChecked);
+  function goToStage(num) {
+    [1, 2, 3].forEach(function(i) {
+      document.getElementById("stage-" + i).classList.toggle("hidden", i !== num);
+      var tab = document.getElementById("tab-" + i);
+      tab.classList.remove("active");
+      if (i === num) tab.classList.add("active");
+      if (i < num) tab.classList.add("completed");
+    });
     updateSummary();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  /* --- SECURITIES RENDER & ACTIONS --- */
   function renderSecurities() {
-    const container = document.getElementById("securityList");
-    container.innerHTML = securities.map((s, idx) => `
-      <div class="entity-card">
-        <div class="entity-header">
-          <span class="entity-title">Security #${idx + 1} — ${fmtAUD(s.value)}</span>${securities.length > 1 ? `<button type="button" class="btn-danger" onclick="removeSecurity(${idx})">Remove</button>` : ""}
-        </div>
-        <div class="entity-grid">
-          <div class="form-group" style="grid-column: 1 / 3;">
-            <label>Property Street Address</label>
-            <input type="text" value="${s.address}" oninput="securities[${idx}].address = this.value; renderFacilities(); updateSummary();" />
-          </div>
-          <div class="form-group">
-            <label>Estimated / Contract Value (AUD)</label>
-            <input type="number" value="${s.value}" oninput="securities[${idx}].value = Number(this.value); renderSecurities(); updateSummary();" />
-          </div>
-          <div class="form-group">
-            <label>Transaction Status</label>
-            <select onchange="securities[${idx}].status = this.value; updateSummary();">
-              <option ${s.status === "New Purchase" ? "selected" : ""}>New Purchase</option>
-              <option ${s.status === "Existing Security (Refinance / Equity)" ? "selected" : ""}>Existing Security (Refinance / Equity)</option>
-              <option ${s.status === "Construction / Off-the-Plan" ? "selected" : ""}>Construction / Off-the-Plan</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Occupancy Type</label>
-            <select onchange="securities[${idx}].occupancy = this.value; updateSummary();">
-              <option ${s.occupancy === "Owner-Occupied" ? "selected" : ""}>Owner-Occupied</option>
-              <option ${s.occupancy === "Investment" ? "selected" : ""}>Investment</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Title / Tenure Type</label>
-            <select onchange="securities[${idx}].tenure = this.value">
-              <option ${s.tenure === "Torrens Title (Freehold)" ? "selected" : ""}>Torrens Title (Freehold)</option>
-              <option ${s.tenure === "Strata Title" ? "selected" : ""}>Strata Title</option>
-              <option ${s.tenure === "Community Title" ? "selected" : ""}>Community Title</option>
-            </select>
-          </div>
-        </div>
-      </div>
-    `).join("");
+    var container = document.getElementById("securityList");
+    container.innerHTML = securities.map(function(s, idx) {
+      return '<div class="entity-card">' +
+        '<div class="entity-header">' +
+          '<span class="entity-title">Security #' + (idx + 1) + ' — ' + fmtAUD(s.value) + '</span>' +
+          (securities.length > 1 ? '<button type="button" class="btn-danger" data-remove-sec="' + idx + '">Remove</button>' : '') +
+        '</div>' +
+        '<div class="entity-grid">' +
+          '<div class="form-group" style="grid-column: 1 / 3;">' +
+            '<label>Property Street Address</label>' +
+            '<input type="text" data-sec-addr="' + idx + '" value="' + escHtml(s.address) + '" />' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Estimated / Contract Value (AUD)</label>' +
+            '<input type="number" data-sec-val="' + idx + '" value="' + s.value + '" />' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Transaction Status</label>' +
+            '<select data-sec-status="' + idx + '">' +
+              '<option' + (s.status === "New Purchase" ? " selected" : "") + '>New Purchase</option>' +
+              '<option' + (s.status === "Existing Security (Refinance / Equity)" ? " selected" : "") + '>Existing Security (Refinance / Equity)</option>' +
+              '<option' + (s.status === "Construction / Off-the-Plan" ? " selected" : "") + '>Construction / Off-the-Plan</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Occupancy Type</label>' +
+            '<select data-sec-occ="' + idx + '">' +
+              '<option' + (s.occupancy === "Owner-Occupied" ? " selected" : "") + '>Owner-Occupied</option>' +
+              '<option' + (s.occupancy === "Investment" ? " selected" : "") + '>Investment</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Title / Tenure Type</label>' +
+            '<select data-sec-tenure="' + idx + '">' +
+              '<option' + (s.tenure === "Torrens Title (Freehold)" ? " selected" : "") + '>Torrens Title (Freehold)</option>' +
+              '<option' + (s.tenure === "Strata Title" ? " selected" : "") + '>Strata Title</option>' +
+              '<option' + (s.tenure === "Community Title" ? " selected" : "") + '>Community Title</option>' +
+            '</select>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    container.querySelectorAll("[data-remove-sec]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var idx = Number(btn.getAttribute("data-remove-sec"));
+        securities.splice(idx, 1);
+        facilities.forEach(function(f) { if (f.securityIdx >= securities.length) f.securityIdx = 0; });
+        renderSecurities();
+        renderFacilities();
+        updateSummary();
+      });
+    });
+
+    container.querySelectorAll("[data-sec-addr]").forEach(function(inp) {
+      inp.addEventListener("input", function() {
+        var idx = Number(inp.getAttribute("data-sec-addr"));
+        securities[idx].address = inp.value;
+        renderFacilities();
+        updateSummary();
+      });
+    });
+
+    container.querySelectorAll("[data-sec-val]").forEach(function(inp) {
+      inp.addEventListener("input", function() {
+        var idx = Number(inp.getAttribute("data-sec-val"));
+        securities[idx].value = Number(inp.value) || 0;
+        var titleEl = inp.closest(".entity-card").querySelector(".entity-title");
+        if (titleEl) titleEl.textContent = "Security #" + (idx + 1) + " — " + fmtAUD(securities[idx].value);
+        updateSummary();
+      });
+    });
+
+    container.querySelectorAll("[data-sec-status]").forEach(function(sel) {
+      sel.addEventListener("change", function() {
+        securities[Number(sel.getAttribute("data-sec-status"))].status = sel.value;
+        updateSummary();
+      });
+    });
+
+    container.querySelectorAll("[data-sec-occ]").forEach(function(sel) {
+      sel.addEventListener("change", function() {
+        securities[Number(sel.getAttribute("data-sec-occ"))].occupancy = sel.value;
+        updateSummary();
+      });
+    });
+
+    container.querySelectorAll("[data-sec-tenure]").forEach(function(sel) {
+      sel.addEventListener("change", function() {
+        securities[Number(sel.getAttribute("data-sec-tenure"))].tenure = sel.value;
+      });
+    });
   }
 
-  function addSecurity() {
+  function renderFacilities() {
+    var container = document.getElementById("facilityList");
+    container.innerHTML = facilities.map(function(f, idx) {
+      var secOptionsHtml = securities.map(function(s, i) {
+        var shortAddr = escHtml((s.address || "").split(",")[0]);
+        return '<option value="' + i + '"' + (f.securityIdx === i ? ' selected' : '') + '>Security #' + (i + 1) + ': ' + shortAddr + '</option>';
+      }).join("");
+
+      return '<div class="entity-card">' +
+        '<div class="entity-header">' +
+          '<span class="entity-title">Facility / Split #' + (idx + 1) + ': ' + escHtml(f.name) + ' (' + fmtAUD(f.amount) + ')</span>' +
+          (facilities.length > 1 ? '<button type="button" class="btn-danger" data-remove-fac="' + idx + '">Remove</button>' : '') +
+        '</div>' +
+        '<div class="entity-grid">' +
+          '<div class="form-group">' +
+            '<label>NAB Product Type</label>' +
+            '<select data-fac-prod="' + idx + '">' +
+              '<option value="NAB Tailored Variable (6.19% p.a.)|6.19|true"' + (f.product.indexOf("NAB Tailored Variable") === 0 ? " selected" : "") + '>NAB Tailored Variable (6.19% p.a.)</option>' +
+              '<option value="NAB Base Variable (6.04% p.a.)|6.04|false"' + (f.product.indexOf("NAB Base Variable") === 0 ? " selected" : "") + '>NAB Base Variable (6.04% p.a.)</option>' +
+              '<option value="NAB 2-Year Fixed (5.99% p.a.)|5.99|false"' + (f.product.indexOf("NAB 2-Year Fixed") === 0 ? " selected" : "") + '>NAB 2-Year Fixed (5.99% p.a.)</option>' +
+              '<option value="NAB 3-Year Fixed (6.09% p.a.)|6.09|false"' + (f.product.indexOf("NAB 3-Year Fixed") === 0 ? " selected" : "") + '>NAB 3-Year Fixed (6.09% p.a.)</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Facility Limit / Amount (AUD)</label>' +
+            '<input type="number" data-fac-amt="' + idx + '" value="' + f.amount + '" />' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Primary Security Link</label>' +
+            '<select data-fac-sec="' + idx + '">' + secOptionsHtml + '</select>' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Loan Purpose (Tax / APRA)</label>' +
+            '<select data-fac-purp="' + idx + '">' +
+              '<option' + (f.purpose === "Owner-Occupied" ? " selected" : "") + '>Owner-Occupied</option>' +
+              '<option' + (f.purpose === "Investment" ? " selected" : "") + '>Investment</option>' +
+              '<option' + (f.purpose === "Equity Release / Debt Consolidation" ? " selected" : "") + '>Equity Release / Debt Consolidation</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Repayment Structure</label>' +
+            '<select data-fac-rep="' + idx + '">' +
+              '<option' + (f.repaymentType === "Principal & Interest" ? " selected" : "") + '>Principal &amp; Interest</option>' +
+              '<option' + (f.repaymentType === "Interest Only (5 Yrs)" ? " selected" : "") + '>Interest Only (5 Yrs)</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Loan Term &amp; NAB Offset</label>' +
+            '<select data-fac-off="' + idx + '">' +
+              '<option value="true"' + (f.offset ? " selected" : "") + '>30 Yrs — 100% Offset Linked</option>' +
+              '<option value="false"' + (!f.offset ? " selected" : "") + '>30 Yrs — Redraw Only (No Offset)</option>' +
+            '</select>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    container.querySelectorAll("[data-remove-fac]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        facilities.splice(Number(btn.getAttribute("data-remove-fac")), 1);
+        renderFacilities();
+        updateSummary();
+      });
+    });
+
+    container.querySelectorAll("[data-fac-prod]").forEach(function(sel) {
+      sel.addEventListener("change", function() {
+        var idx = Number(sel.getAttribute("data-fac-prod"));
+        var parts = sel.value.split("|");
+        facilities[idx].product = parts[0];
+        facilities[idx].name = "Split " + (idx + 1) + " — " + parts[0].split(" (")[0];
+        facilities[idx].rate = Number(parts[1]);
+        facilities[idx].offset = (parts[2] === "true");
+        renderFacilities();
+        updateSummary();
+      });
+    });
+
+    container.querySelectorAll("[data-fac-amt]").forEach(function(inp) {
+      inp.addEventListener("input", function() {
+        var idx = Number(inp.getAttribute("data-fac-amt"));
+        facilities[idx].amount = Number(inp.value) || 0;
+        var titleEl = inp.closest(".entity-card").querySelector(".entity-title");
+        if (titleEl) titleEl.textContent = "Facility / Split #" + (idx + 1) + ": " + facilities[idx].name + " (" + fmtAUD(facilities[idx].amount) + ")";
+        updateSummary();
+      });
+    });
+
+    container.querySelectorAll("[data-fac-sec]").forEach(function(sel) {
+      sel.addEventListener("change", function() {
+        facilities[Number(sel.getAttribute("data-fac-sec"))].securityIdx = Number(sel.value);
+        updateSummary();
+      });
+    });
+
+    container.querySelectorAll("[data-fac-purp]").forEach(function(sel) {
+      sel.addEventListener("change", function() {
+        facilities[Number(sel.getAttribute("data-fac-purp"))].purpose = sel.value;
+        updateSummary();
+      });
+    });
+
+    container.querySelectorAll("[data-fac-rep]").forEach(function(sel) {
+      sel.addEventListener("change", function() {
+        facilities[Number(sel.getAttribute("data-fac-rep"))].repaymentType = sel.value;
+        updateSummary();
+      });
+    });
+
+    container.querySelectorAll("[data-fac-off]").forEach(function(sel) {
+      sel.addEventListener("change", function() {
+        facilities[Number(sel.getAttribute("data-fac-off"))].offset = (sel.value === "true");
+        updateSummary();
+      });
+    });
+  }
+
+  function renderAssets() {
+    var container = document.getElementById("assetList");
+    container.innerHTML = assets.map(function(a, idx) {
+      return '<div class="form-grid-3">' +
+        '<select data-asset-type="' + idx + '">' +
+          '<option' + (a.type === "Savings / Deposit Account" ? " selected" : "") + '>Savings / Deposit Account</option>' +
+          '<option' + (a.type === "Superannuation" ? " selected" : "") + '>Superannuation</option>' +
+          '<option' + (a.type === "Shares / Managed Funds" ? " selected" : "") + '>Shares / Managed Funds</option>' +
+          '<option' + (a.type === "Motor Vehicle" ? " selected" : "") + '>Motor Vehicle</option>' +
+        '</select>' +
+        '<input type="text" placeholder="Institution / Note" data-asset-desc="' + idx + '" value="' + escHtml(a.desc) + '" />' +
+        '<input type="number" placeholder="Value (AUD)" data-asset-val="' + idx + '" value="' + a.value + '" />' +
+        '<button type="button" class="btn-danger" data-remove-asset="' + idx + '">✕</button>' +
+      '</div>';
+    }).join("");
+
+    container.querySelectorAll("[data-asset-type]").forEach(function(sel) {
+      sel.addEventListener("change", function() { assets[Number(sel.getAttribute("data-asset-type"))].type = sel.value; });
+    });
+    container.querySelectorAll("[data-asset-desc]").forEach(function(inp) {
+      inp.addEventListener("input", function() { assets[Number(inp.getAttribute("data-asset-desc"))].desc = inp.value; });
+    });
+    container.querySelectorAll("[data-asset-val]").forEach(function(inp) {
+      inp.addEventListener("input", function() {
+        assets[Number(inp.getAttribute("data-asset-val"))].value = Number(inp.value) || 0;
+        updateSummary();
+      });
+    });
+    container.querySelectorAll("[data-remove-asset]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        assets.splice(Number(btn.getAttribute("data-remove-asset")), 1);
+        renderAssets();
+        updateSummary();
+      });
+    });
+  }
+
+  function renderLiabilities() {
+    var container = document.getElementById("liabilityList");
+    container.innerHTML = liabilities.map(function(l, idx) {
+      return '<div class="form-grid-3">' +
+        '<select data-liab-type="' + idx + '">' +
+          '<option' + (l.type === "Credit Card" ? " selected" : "") + '>Credit Card</option>' +
+          '<option' + (l.type === "HECS-HELP Debt" ? " selected" : "") + '>HECS-HELP Debt</option>' +
+          '<option' + (l.type === "Car / Personal Loan" ? " selected" : "") + '>Car / Personal Loan</option>' +
+          '<option' + (l.type === "Existing Mortgage" ? " selected" : "") + '>Existing Mortgage</option>' +
+        '</select>' +
+        '<input type="text" placeholder="Lender" data-liab-lender="' + idx + '" value="' + escHtml(l.lender) + '" />' +
+        '<input type="number" placeholder="Balance (AUD)" data-liab-bal="' + idx + '" value="' + l.balance + '" />' +
+        '<button type="button" class="btn-danger" data-remove-liab="' + idx + '">✕</button>' +
+      '</div>';
+    }).join("");
+
+    container.querySelectorAll("[data-liab-type]").forEach(function(sel) {
+      sel.addEventListener("change", function() { liabilities[Number(sel.getAttribute("data-liab-type"))].type = sel.value; });
+    });
+    container.querySelectorAll("[data-liab-lender]").forEach(function(inp) {
+      inp.addEventListener("input", function() { liabilities[Number(inp.getAttribute("data-liab-lender"))].lender = inp.value; });
+    });
+    container.querySelectorAll("[data-liab-bal]").forEach(function(inp) {
+      inp.addEventListener("input", function() {
+        liabilities[Number(inp.getAttribute("data-liab-bal"))].balance = Number(inp.value) || 0;
+        updateSummary();
+      });
+    });
+    container.querySelectorAll("[data-remove-liab]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        liabilities.splice(Number(btn.getAttribute("data-remove-liab")), 1);
+        renderLiabilities();
+        updateSummary();
+      });
+    });
+  }
+
+  function updateSummary() {
+    var pName = document.getElementById("applicantName").value || "—";
+    var hasCo = document.getElementById("hasCoBorrower").checked;
+    var cName = document.getElementById("coName").value || "Co-Borrower";
+    var displayNames = hasCo ? (pName + " & " + cName) : pName;
+
+    var pIncome = Number(document.getElementById("annualIncome").value) || 0;
+    var oIncome = Number(document.getElementById("otherIncome").value) || 0;
+    var cIncome = hasCo ? (Number(document.getElementById("coIncome").value) || 0) : 0;
+    var totalIncome = pIncome + oIncome + cIncome;
+
+    var totalExp =
+      (Number(document.getElementById("expLiving").value) || 0) +
+      (Number(document.getElementById("expHousing").value) || 0) +
+      (Number(document.getElementById("expInsurance").value) || 0) +
+      (Number(document.getElementById("expDebt").value) || 0);
+
+    var totalSecurityVal = securities.reduce(function(sum, s) { return sum + (Number(s.value) || 0); }, 0);
+    var totalLoan = facilities.reduce(function(sum, f) { return sum + (Number(f.amount) || 0); }, 0);
+    var totalAssets = assets.reduce(function(sum, a) { return sum + (Number(a.value) || 0); }, 0);
+    var totalLiab = liabilities.reduce(function(sum, l) { return sum + (Number(l.balance) || 0); }, 0);
+    var netNonProp = totalAssets - totalLiab;
+
+    var struct = document.getElementById("collateralStructure").value;
+    var globalLvr = totalSecurityVal > 0 ? (totalLoan / totalSecurityVal) * 100 : 0;
+    var dti = totalIncome > 0 ? (totalLoan + totalLiab) / totalIncome : 0;
+
+    var totalActualRepay = 0;
+    var totalStressRepay = 0;
+    facilities.forEach(function(f) {
+      totalActualRepay += calcMonthlyRepayment(f.amount, f.rate, f.term, f.repaymentType, 0);
+      totalStressRepay += calcMonthlyRepayment(f.amount, f.rate, f.term, f.repaymentType, 3.0);
+    });
+
+    document.getElementById("sum-name").textContent = displayNames;
+    document.getElementById("sum-income").textContent = fmtAUD(totalIncome) + " / yr";
+    document.getElementById("sum-exp").textContent = fmtAUD(totalExp) + " / mo";
+    document.getElementById("sum-sec-count").textContent = securities.length + (securities.length === 1 ? " Property" : " Properties");
+    document.getElementById("sum-prop").textContent = fmtAUD(totalSecurityVal);
+    document.getElementById("sum-struct").innerHTML = struct === "Cross-Collateralised"
+      ? '<span class="badge badge-dark">Cross-Collateralised</span>'
+      : '<span class="badge badge-nab">Stand-Alone</span>';
+    document.getElementById("sum-fac-count").textContent = facilities.length + (facilities.length === 1 ? " Facility" : " Splits");
+    document.getElementById("sum-loan").textContent = fmtAUD(totalLoan);
+    document.getElementById("sum-lvr").textContent = globalLvr.toFixed(1) + "%";
+    document.getElementById("sum-repay").textContent = fmtAUD(totalActualRepay) + " / mo";
+    document.getElementById("sum-stress").textContent = fmtAUD(totalStressRepay) + " / mo";
+    document.getElementById("sum-dti").textContent = dti.toFixed(1) + "x";
+    document.getElementById("sum-net").textContent = fmtAUD(netNonProp);
+
+    var lmiTriggered = globalLvr > 80;
+    if (struct === "Stand-Alone Securities") {
+      securities.forEach(function(s, idx) {
+        var linkedDebt = facilities.filter(function(f) { return f.securityIdx === idx; }).reduce(function(sum, f) { return sum + f.amount; }, 0);
+        if (s.value > 0 && (linkedDebt / s.value) * 100 > 80) lmiTriggered = true;
+      });
+    }
+    document.getElementById("sum-lmi").innerHTML = lmiTriggered
+      ? '<span class="badge badge-red">Yes (&gt; 80% LVR)</span>'
+      : '<span class="badge badge-green">No (&le; 80% LVR)</span>';
+
+    var docCount = Object.keys(uploadedDocs).filter(function(k) { return Boolean(uploadedDocs[k]); }).length;
+    document.getElementById("sum-docs").innerHTML = docCount === 4
+      ? '<span class="badge badge-green">4 / 4 Uploaded</span>'
+      : '<span class="badge badge-amber">' + docCount + ' / 4 Uploaded</span>';
+
+    document.getElementById("orig-deal-breakdown").innerHTML =
+      '<table><thead><tr>' +
+        '<th>Facility / Split</th><th>Product &amp; Rate</th><th>Purpose &amp; Repayment</th><th>Linked Security</th><th>Limit</th><th>APRA Stress (+3%)</th>' +
+      '</tr></thead><tbody>' +
+      facilities.map(function(f, i) {
+        var sec = securities[f.securityIdx] || securities[0];
+        var stress = calcMonthlyRepayment(f.amount, f.rate, f.term, f.repaymentType, 3.0);
+        var shortSec = sec ? escHtml((sec.address || "").split(",")[0]) : "—";
+        return '<tr>' +
+          '<td><strong>Split #' + (i + 1) + '</strong></td>' +
+          '<td>' + escHtml(f.product) + '</td>' +
+          '<td>' + escHtml(f.purpose) + ' (' + escHtml(f.repaymentType) + ')</td>' +
+          '<td>Sec #' + (f.securityIdx + 1) + ': ' + shortSec + '</td>' +
+          '<td><strong>' + fmtAUD(f.amount) + '</strong></td>' +
+          '<td>' + fmtAUD(stress) + ' / mo</td>' +
+        '</tr>';
+      }).join("") +
+      '</tbody></table>';
+
+    var docLabels = {
+      id: "Photo ID",
+      income: "Income / Payslips",
+      bank: "Bank Statements",
+      contract: "Contract(s) of Sale & Rates"
+    };
+    document.getElementById("orig-doc-summary").innerHTML = Object.keys(docLabels).map(function(k) {
+      var label = docLabels[k];
+      var file = uploadedDocs[k];
+      return '<div style="display:flex; justify-content:space-between; padding:4px 0;">' +
+        '<span>' + label + '</span>' +
+        '<span>' + (file ? '<strong style="color:var(--green);">✓ ' + escHtml(file) + '</strong>' : '<em style="color:var(--amber);">Not uploaded</em>') + '</span>' +
+      '</div>';
+    }).join("");
+
+    document.getElementById("fulfill-borrowers").textContent = displayNames;
+    document.getElementById("fulfill-sec-count").textContent = securities.length + " Properties (" + struct + ")";
+    document.getElementById("fulfill-fac-count").textContent = facilities.length + " NAB Loan Accounts";
+    document.getElementById("fulfill-total-loan").textContent = fmtAUD(totalLoan);
+
+    document.getElementById("fulfill-accounts-table").innerHTML =
+      '<table><thead><tr>' +
+        '<th>Loan Account</th><th>BSB / Acc Number</th><th>NAB Product &amp; Purpose</th><th>Offset Account</th><th>Funded Limit</th>' +
+      '</tr></thead><tbody>' +
+      facilities.map(function(f, i) {
+        return '<tr>' +
+          '<td><strong>Split #' + (i + 1) + '</strong></td>' +
+          '<td>082-001 / 7419 20' + (44 + i) + '</td>' +
+          '<td>' + escHtml(f.product) + '<br/><span style="font-size:11px; color:var(--muted);">' + escHtml(f.purpose) + ' • ' + escHtml(f.repaymentType) + '</span></td>' +
+          '<td>' + (f.offset ? '<span class="badge badge-green">Linked (7419 88' + (10 + i) + ')</span>' : '<span style="font-size:12px; color:var(--muted);">N/A</span>') + '</td>' +
+          '<td><strong>' + fmtAUD(f.amount) + '</strong></td>' +
+        '</tr>';
+      }).join("") +
+      '</tbody></table>';
+  }
+
+  // Bind Top Stepper Tabs & Navigation Buttons
+  document.getElementById("tab-1").addEventListener("click", function() { goToStage(1); });
+  document.getElementById("tab-2").addEventListener("click", function() { goToStage(2); });
+  document.getElementById("tab-3").addEventListener("click", function() { goToStage(3); });
+
+  document.getElementById("btnSubmitToOrigination").addEventListener("click", function() { goToStage(2); });
+  document.getElementById("btnBackToCapture").addEventListener("click", function() { goToStage(1); });
+  document.getElementById("btnApproveToFulfill").addEventListener("click", function() { goToStage(3); });
+  document.getElementById("btnBackToOrigination").addEventListener("click", function() { goToStage(2); });
+
+  document.getElementById("btnSettle").addEventListener("click", function() {
+    document.getElementById("pexa-badge").textContent = "Settled ✓";
+    document.getElementById("pexa-badge").className = "badge badge-green";
+    document.getElementById("final-status").textContent = "All NAB Facilities Active";
+    document.getElementById("final-status").className = "badge badge-green";
+    var btn = document.getElementById("btnSettle");
+    btn.textContent = "All Facilities Activated ✓";
+    btn.disabled = true;
+    document.getElementById("tab-3").classList.add("completed");
+  });
+
+  // Co-Borrower & Static Form Inputs
+  document.getElementById("hasCoBorrower").addEventListener("change", function() {
+    document.getElementById("coBorrowerSection").classList.toggle("hidden", !this.checked);
+    updateSummary();
+  });
+
+  ["applicantName", "annualIncome", "otherIncome", "coName", "coIncome", "expLiving", "expHousing", "expInsurance", "expDebt"].forEach(function(id) {
+    document.getElementById(id).addEventListener("input", updateSummary);
+  });
+  ["employmentType", "coEmployment", "collateralStructure"].forEach(function(id) {
+    document.getElementById(id).addEventListener("change", updateSummary);
+  });
+
+  // Add Entity Buttons
+  document.getElementById("btnAddSecurity").addEventListener("click", function() {
     securities.push({
-      address: `Lot ${securities.length + 1}, New Security Address NSW`,
+      address: "Lot " + (securities.length + 1) + ", New Security Address NSW",
       tenure: "Torrens Title (Freehold)",
       occupancy: "Investment",
       status: "New Purchase",
@@ -693,80 +1216,13 @@
     renderSecurities();
     renderFacilities();
     updateSummary();
-  }
+  });
 
-  function removeSecurity(idx) {
-    securities.splice(idx, 1);
-    facilities.forEach(f => {
-      if (f.securityIdx >= securities.length) f.securityIdx = 0;
-    });
-    renderSecurities();
-    renderFacilities();
-    updateSummary();
-  }
-
-  /* --- FACILITIES / SPLITS RENDER & ACTIONS --- */
-  function renderFacilities() {
-    const container = document.getElementById("facilityList");
-    const secOptions = securities.map((s, i) => `<option value="${i}">Security #${i + 1}:${s.address.split(",")[0]}</option>`).join("");
-
-    container.innerHTML = facilities.map((f, idx) => `
-      <div class="entity-card">
-        <div class="entity-header">
-          <span class="entity-title">Facility / Split #${idx + 1}:${f.name} (${fmtAUD(f.amount)})</span>${facilities.length > 1 ? `<button type="button" class="btn-danger" onclick="removeFacility(${idx})">Remove</button>` : ""}
-        </div>
-        <div class="entity-grid">
-          <div class="form-group">
-            <label>Product Type</label>
-            <select onchange="updateFacilityProduct(${idx}, this.value)">
-              <option value="Standard Variable (6.19% p.a.)|6.19|true" ${f.product.startsWith("Standard Variable") ? "selected" : ""}>Standard Variable (6.19% p.a.)</option>
-              <option value="Basic Variable (6.04% p.a.)|6.04|false" ${f.product.startsWith("Basic Variable") ? "selected" : ""}>Basic Variable (6.04% p.a.)</option>
-              <option value="2-Year Fixed (5.99% p.a.)|5.99|false" ${f.product.startsWith("2-Year Fixed") ? "selected" : ""}>2-Year Fixed (5.99% p.a.)</option>
-              <option value="3-Year Fixed (6.09% p.a.)|6.09|false" ${f.product.startsWith("3-Year Fixed") ? "selected" : ""}>3-Year Fixed (6.09% p.a.)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Facility Limit / Amount (AUD)</label>
-            <input type="number" value="${f.amount}" oninput="facilities[${idx}].amount = Number(this.value); updateSummary();" />
-          </div>
-          <div class="form-group">
-            <label>Primary Security Link</label>
-            <select onchange="facilities[${idx}].securityIdx = Number(this.value); updateSummary();">
-              ${securities.map((s, i) => `<option value="${i}" ${f.securityIdx === i ? "selected" : ""}>Security #${i + 1}: ${s.address.split(",")[0]}</option>`).join("")}
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Loan Purpose (Tax / APRA)</label>
-            <select onchange="facilities[${idx}].purpose = this.value; updateSummary();">
-              <option ${f.purpose === "Owner-Occupied" ? "selected" : ""}>Owner-Occupied</option>
-              <option ${f.purpose === "Investment" ? "selected" : ""}>Investment</option>
-              <option ${f.purpose === "Equity Release / Debt Consolidation" ? "selected" : ""}>Equity Release / Debt Consolidation</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Repayment Structure</label>
-            <select onchange="facilities[${idx}].repaymentType = this.value; updateSummary();">
-              <option ${f.repaymentType === "Principal & Interest" ? "selected" : ""}>Principal & Interest</option>
-              <option ${f.repaymentType === "Interest Only (5 Yrs)" ? "selected" : ""}>Interest Only (5 Yrs)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Loan Term &amp; Offset</label>
-            <select onchange="facilities[${idx}].offset = (this.value === 'true'); updateSummary();">
-              <option value="true" ${f.offset ? "selected" : ""}>30 Yrs — 100% Offset Linked</option>
-              <option value="false" ${!f.offset ? "selected" : ""}>30 Yrs — Redraw Only (No Offset)</option>
-            </select>
-          </div>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  function updateFacilityProduct(idx, val) {
-    const [prodName, rateStr, offsetStr] = val.split("|");
-    facilities[idx].product = prodName;
-    facilities[idx].name = `Split ${idx + 1} — ${prodName.split(" (")[0]}`; facilities[idx].rate = Number(rateStr); facilities[idx].offset = (offsetStr === "true"); renderFacilities(); updateSummary(); }  function addFacility() { const nextNum = facilities.length + 1; facilities.push({ name: `Split ${nextNum} — Standard Variable`,
-      product: "Standard Variable (6.19% p.a.)",
+  document.getElementById("btnAddFacility").addEventListener("click", function() {
+    var nextNum = facilities.length + 1;
+    facilities.push({
+      name: "Split " + nextNum + " — NAB Tailored Variable",
+      product: "NAB Tailored Variable (6.19% p.a.)",
       rate: 6.19,
       purpose: "Investment",
       repaymentType: "Principal & Interest",
@@ -777,52 +1233,69 @@
     });
     renderFacilities();
     updateSummary();
-  }
+  });
 
-  function removeFacility(idx) {
-    facilities.splice(idx, 1);
-    renderFacilities();
-    updateSummary();
-  }
-
-  /* --- ASSETS & LIABILITIES --- */
-  function renderAssets() {
-    document.getElementById("assetList").innerHTML = assets.map((a, idx) => `
-      <div class="form-grid-3">
-        <select onchange="assets[${idx}].type = this.value">
-          <option ${a.type === "Savings / Deposit Account" ? "selected" : ""}>Savings / Deposit Account</option>
-          <option ${a.type === "Superannuation" ? "selected" : ""}>Superannuation</option>
-          <option ${a.type === "Shares / Managed Funds" ? "selected" : ""}>Shares / Managed Funds</option>
-          <option ${a.type === "Motor Vehicle" ? "selected" : ""}>Motor Vehicle</option>
-        </select>
-        <input type="text" placeholder="Institution / Note" value="${a.desc}" oninput="assets[${idx}].desc = this.value" />
-        <input type="number" placeholder="Value (AUD)" value="${a.value}" oninput="assets[${idx}].value = Number(this.value); updateSummary()" />
-        <button type="button" class="btn-danger" onclick="removeAsset(${idx})">✕</button>
-      </div>
-    `).join("");
-  }
-
-  function addAssetRow() {
+  document.getElementById("btnAddAsset").addEventListener("click", function() {
     assets.push({ type: "Savings / Deposit Account", desc: "", value: 0 });
     renderAssets();
     updateSummary();
-  }
+  });
 
-  function removeAsset(idx) {
-    assets.splice(idx, 1);
-    renderAssets();
+  document.getElementById("btnAddLiability").addEventListener("click", function() {
+    liabilities.push({ type: "Credit Card", lender: "", balance: 0 });
+    renderLiabilities();
     updateSummary();
-  }
+  });
 
-  function renderLiabilities() {
-    document.getElementById("liabilityList").innerHTML = liabilities.map((l, idx) => `
-      <div class="form-grid-3">
-        <select onchange="liabilities[${idx}].type = this.value">
-          <option ${l.type === "Credit Card" ? "selected" : ""}>Credit Card</option>
-          <option ${l.type === "HECS-HELP Debt" ? "selected" : ""}>HECS-HELP Debt</option>
-          <option ${l.type === "Car / Personal Loan" ? "selected" : ""}>Car / Personal Loan</option>
-          <option ${l.type === "Existing Mortgage" ? "selected" : ""}>Existing Mortgage</option>
-        </select>
-        <input type="text" placeholder="Lender" value="${l.lender}" oninput="liabilities[${idx}].lender = this.value" />
-        <input type="number" placeholder="Balance (AUD)" value="${l.balance}" oninput="liabilities[${idx}].balance = Number(this.value); updateSummary()" />
-        <button type="button" class="btn-danger" onclick="removeLiability(${idx})">✕</button>
+  // Document Upload Handlers
+  ["id", "income", "bank", "contract"].forEach(function(key) {
+    var btn = document.getElementById("btn-doc-" + key);
+    var fileInp = document.getElementById("file-" + key);
+    btn.addEventListener("click", function() { fileInp.click(); });
+    fileInp.addEventListener("change", function() {
+      if (fileInp.files && fileInp.files[0]) {
+        uploadedDocs[key] = fileInp.files[0].name;
+        var pill = document.getElementById("doc-name-" + key);
+        pill.textContent = fileInp.files[0].name;
+        pill.classList.remove("hidden");
+        btn.textContent = "Uploaded ✓";
+        btn.className = "btn-small btn-success";
+        updateSummary();
+      }
+    });
+  });
+
+  // Stage 2 Verification Gate Buttons
+  ["kyc", "credit", "apra", "val"].forEach(function(key) {
+    var btn = document.getElementById("chk-" + key);
+    btn.addEventListener("click", function() {
+      checks[key] = !checks[key];
+      if (checks[key]) {
+        btn.textContent = "Verified ✓";
+        btn.className = "btn-small btn-success";
+      } else {
+        btn.textContent = "Pending";
+        btn.className = "btn-small btn-secondary";
+      }
+      var done = Object.keys(checks).filter(function(k) { return checks[k]; }).length;
+      var status = document.getElementById("orig-status");
+      if (done === 4) {
+        status.textContent = "Unconditionally Approved (4/4)";
+        status.className = "badge badge-green";
+      } else {
+        status.textContent = "In Assessment (" + done + "/4 Verified)";
+        status.className = "badge badge-amber";
+      }
+    });
+  });
+
+  // Initial Render
+  renderSecurities();
+  renderFacilities();
+  renderAssets();
+  renderLiabilities();
+  updateSummary();
+});
+</script>
+</body>
+</html>
