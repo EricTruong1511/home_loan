@@ -295,7 +295,7 @@
           <div style="margin-bottom: 16px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
               <strong style="font-size:13px; color:var(--green);">Assets (Savings, Super, Property, Shares)</strong>
-              <button class="btn-small btn-secondary" onclick="addAssetRow()">+ Add Asset</button>
+              <button type="button" class="btn-small btn-secondary" onclick="addAssetRow()">+ Add Asset</button>
             </div>
             <div id="assetList"></div>
           </div>
@@ -303,7 +303,7 @@
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
               <strong style="font-size:13px; color:var(--red);">Liabilities (Credit Cards, Car Loans, HECS-HELP)</strong>
-              <button class="btn-small btn-secondary" onclick="addLiabilityRow()">+ Add Liability</button>
+              <button type="button" class="btn-small btn-secondary" onclick="addLiabilityRow()">+ Add Liability</button>
             </div>
             <div id="liabilityList"></div>
           </div>
@@ -359,11 +359,135 @@
             <div class="doc-actions">
               <span id="doc-name-id" class="file-pill hidden"></span>
               <input type="file" id="file-id" class="hidden" onchange="handleFileUpload('id', this)" />
-              <button class="btn-small btn-secondary" id="btn-doc-id" onclick="document.getElementById('file-id').click()">Upload File</button>
+              <button type="button" class="btn-small btn-secondary" id="btn-doc-id" onclick="document.getElementById('file-id').click()">Upload File</button>
             </div>
           </div>
 
           <div class="check-item">
             <div>
               <strong>2. Income Verification (2x Recent Payslips / ATO Notice of Assessment)</strong>
-              <span>Confirms base salary,
+              <span>Confirms base salary, YTD earnings, and employment tenure</span>
+            </div>
+            <div class="doc-actions">
+              <span id="doc-name-income" class="file-pill hidden"></span>
+              <input type="file" id="file-income" class="hidden" onchange="handleFileUpload('income', this)" />
+              <button type="button" class="btn-small btn-secondary" id="btn-doc-income" onclick="document.getElementById('file-income').click()">Upload File</button>
+            </div>
+          </div>
+
+          <div class="check-item">
+            <div>
+              <strong>3. 3-Month Transaction &amp; Savings Bank Statements</strong>
+              <span>Verifies genuine savings deposit and living expense patterns</span>
+            </div>
+            <div class="doc-actions">
+              <span id="doc-name-bank" class="file-pill hidden"></span>
+              <input type="file" id="file-bank" class="hidden" onchange="handleFileUpload('bank', this)" />
+              <button type="button" class="btn-small btn-secondary" id="btn-doc-bank" onclick="document.getElementById('file-bank').click()">Upload File</button>
+            </div>
+          </div>
+
+          <div class="check-item">
+            <div>
+              <strong>4. Contract of Sale (Front Page &amp; Security Details)</strong>
+              <span>Confirms purchase price, vendor details, and settlement period</span>
+            </div>
+            <div class="doc-actions">
+              <span id="doc-name-contract" class="file-pill hidden"></span>
+              <input type="file" id="file-contract" class="hidden" onchange="handleFileUpload('contract', this)" />
+              <button type="button" class="btn-small btn-secondary" id="btn-doc-contract" onclick="document.getElementById('file-contract').click()">Upload File</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="goToStage(2)">Submit Application &amp; Docs to Origination →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Summary Sidebar -->
+      <div class="sticky-sidebar">
+        <div class="card">
+          <h2 class="plain">Live Application Summary</h2>
+          <div class="metric-row"><span>Applicant(s)</span><span class="metric-val" id="sum-name" style="text-align:right;">Liam Mitchell</span></div>
+          <div class="metric-row"><span>Combined Gross Income</span><span class="metric-val" id="sum-income">$145,000 / yr</span></div>
+          <div class="metric-row"><span>Monthly Expenses</span><span class="metric-val" id="sum-exp">$4,200 / mo</span></div>
+          <div class="metric-row"><span>Total Assets</span><span class="metric-val" id="sum-assets" style="color:var(--green);">$345,000</span></div>
+          <div class="metric-row"><span>Total Liabilities</span><span class="metric-val" id="sum-liab" style="color:var(--red);">$38,000</span></div>
+          <div class="metric-row"><span>Net Position</span><span class="metric-val" id="sum-net">$307,000</span></div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:10px 0;" />
+          <div class="metric-row"><span>Requested Loan</span><span class="metric-val" id="sum-loan">$760,000</span></div>
+          <div class="metric-row"><span>Property Value</span><span class="metric-val" id="sum-prop">$950,000</span></div>
+          <div class="metric-row"><span>LVR</span><span class="metric-val" id="sum-lvr">80.0%</span></div>
+          <div class="metric-row"><span>LMI Required?</span><span id="sum-lmi"><span class="badge badge-green">No (≤ 80% LVR)</span></span></div>
+          <div class="metric-row"><span>Est. Monthly Repayment</span><span class="metric-val" id="sum-repay">$4,650</span></div>
+          <div class="metric-row"><span>DTI Ratio</span><span class="metric-val" id="sum-dti">5.5x</span></div>
+          <div class="metric-row"><span>Documents Uploaded</span><span id="sum-docs"><span class="badge badge-amber">0 / 4 Uploaded</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 2: ORIGINATION -->
+  <div id="stage-2" class="hidden">
+    <div class="card">
+      <h2 class="plain">Risk, Legal &amp; Compliance Verification</h2>
+      <p style="font-size:13px; color:var(--muted); margin-top:0;">
+        Review uploaded supporting documents and toggle each credit/compliance gate to simulate sign-off.
+      </p>
+
+      <div class="sub-box" style="margin-bottom:16px;">
+        <h3>Supporting Document Package</h3>
+        <div id="orig-doc-summary" style="font-size:13px; color:var(--text);"></div>
+      </div>
+
+      <div class="check-item">
+        <div>
+          <strong>1. KYC / AML &amp; Identity Verification (All Applicants)</strong>
+          <span>Driver's Licence &amp; Passport verified via DVS</span>
+        </div>
+        <button type="button" class="btn-small btn-secondary" id="chk-kyc" onclick="toggleCheck('kyc')">Pending</button>
+      </div>
+
+      <div class="check-item">
+        <div>
+          <strong>2. Credit Bureau &amp; Responsible Lending (NCCP)</strong>
+          <span>Equifax score check, liabilities audit &amp; HEM benchmark comparison</span>
+        </div>
+        <button type="button" class="btn-small btn-secondary" id="chk-credit" onclick="toggleCheck('credit')">Pending</button>
+      </div>
+
+      <div class="check-item">
+        <div>
+          <strong>3. APRA Serviceability Stress Test (+3.0% Buffer)</strong>
+          <span>Assessed at 9.19% p.a. against combined net monthly surplus</span>
+        </div>
+        <button type="button" class="btn-small btn-secondary" id="chk-apra" onclick="toggleCheck('apra')">Pending</button>
+      </div>
+
+      <div class="check-item">
+        <div>
+          <strong>4. Security Property Valuation &amp; Title Check</strong>
+          <span>CoreLogic AVM / Physical valuation &amp; encumbrance search</span>
+        </div>
+        <button type="button" class="btn-small btn-secondary" id="chk-val" onclick="toggleCheck('val')">Pending</button>
+      </div>
+
+      <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Origination Decision: </strong>
+          <span id="orig-status" class="badge badge-amber">In Assessment (0/4 Verified)</span>
+        </div>
+        <div class="btn-row" style="margin:0;">
+          <button type="button" class="btn-secondary" onclick="goToStage(1)">← Back to Capture</button>
+          <button type="button" class="btn-primary" id="btn-to-fulfill" onclick="goToStage(3)">Approve &amp; Move to Fulfillment →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 3: FULFILLMENT -->
+  <div id="stage-3" class="hidden">
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="plain">
