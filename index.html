@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AU Home Loan Platform — Interactive Prototype</title>
+  <style>
+    :root {
+      --navy: #0f2537;
+      --blue: #1d5fa7;
+      --blue-light: #e8f1fb;
+      --green: #137333;
+      --green-bg: #e6f4ea;
+      --amber: #b06000;
+      --amber-bg: #fef7e0;
+      --red: #c5221f;
+      --red-bg: #fce8e6;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #dce1e7;
+      --text: #1f2933;
+      --muted: #616e7c;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { margin: 0; font-size: 18px; font-weight: 600; }
+    .app-id { font-size: 13px; background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 999px; }
+
+    .container { max-width: 1020px; margin: 24px auto; padding: 0 20px 60px; }
+
+    /* Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .step-tab {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .step-tab.active { border-color: var(--blue); background: var(--blue-light); }
+    .step-tab.completed { border-color: var(--green); }
+    .step-num { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .step-tab.active .step-num { color: var(--blue); }
+    .step-title { font-size: 15px; font-weight: 600; margin-top: 2px; }
+
+    /* Cards & Layout */
+    .grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    input, select {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    input:focus, select:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+
+    /* Summary & Badges */
+    .metric-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eef1f5; font-size: 14px; }
+    .metric-row:last-child { border-bottom: none; }
+    .metric-val { font-weight: 700; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .check-item strong { display: block; font-size: 14px; }
+    .check-item span { font-size: 12px; color: var(--muted); }
+
+    /* Buttons */
+    .btn-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    button {
+      padding: 10px 18px;
+      border-radius: 6px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #174d8a; }
+    .btn-secondary { background: #e4e7eb; color: var(--text); }
+    .btn-success { background: var(--green); color: #fff; }
+    .btn-small { padding: 6px 12px; font-size: 12px; }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>AU Home Loan Platform</h1>
+  <div class="app-id">Application #HL-2026-8841</div>
+</header>
+
+<div class="container">
+  <!-- 3-Stage Stepper -->
+  <div class="stepper">
+    <div class="step-tab active" id="tab-1" onclick="goToStage(1)">
+      <div class="step-num">Stage 1</div>
+      <div class="step-title">Application Capture</div>
+    </div>
+    <div class="step-tab" id="tab-2" onclick="goToStage(2)">
+      <div class="step-num">Stage 2</div>
+      <div class="step-title">Origination &amp; Verification</div>
+    </div>
+    <div class="step-tab" id="tab-3" onclick="goToStage(3)">
+      <div class="step-num">Stage 3</div>
+      <div class="step-title">Fulfillment &amp; Settlement</div>
+    </div>
+  </div>
+
+  <!-- STAGE 1: CAPTURE -->
+  <div id="stage-1">
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <h2>1. Applicant Details</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Primary Applicant Name</label>
+              <input id="applicantName" type="text" value="Liam Mitchell" oninput="updateSummary()" />
+            </div>
+            <div class="form-group">
+              <label>Employment Type</label>
+              <select id="employmentType" onchange="updateSummary()">
+                <option value="PAYG Full-Time">PAYG Full-Time</option>
+                <option value="Self-Employed">Self-Employed (ABN)</option>
+                <option value="Contract">Fixed-Term Contract</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Gross Annual Income (AUD)</label>
+              <input id="annualIncome" type="number" value="145000" oninput="updateSummary()" />
+            </div>
+            <div class="form-group">
+              <label>Monthly Living &amp; Debt Expenses (AUD)</label>
+              <input id="monthlyExpenses" type="number" value="3200" oninput="updateSummary()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Product &amp; Security Details</h2>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Security Property Address</label>
+              <input id="propertyAddress" type="text" value="42 Banksia St, Parramatta NSW 2150" oninput="updateSummary()" />
+            </div>
+            <div class="form-group">
+              <label>Estimated Property Value (AUD)</label>
+              <input id="propertyValue" type="number" value="950000" oninput="updateSummary()" />
+            </div>
+            <div class="form-group">
+              <label>Requested Loan Amount (AUD)</label>
+              <input id="loanAmount" type="number" value="760000" oninput="updateSummary()" />
+            </div>
+            <div class="form-group">
+              <label>Loan Product</label>
+              <select id="loanProduct" onchange="updateSummary()">
+                <option value="Standard Variable (6.19% p.a.)">Standard Variable (6.19% p.a.)</option>
+                <option value="2-Year Fixed (5.99% p.a.)">2-Year Fixed (5.99% p.a.)</option>
+                <option value="Basic Variable (6.04% p.a.)">Basic Variable (6.04% p.a.)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Occupancy Purpose</label>
+              <select id="occupancy" onchange="updateSummary()">
+                <option value="Owner-Occupied (P&I)">Owner-Occupied (P&amp;I)</option>
+                <option value="Investment (P&I)">Investment (P&amp;I)</option>
+                <option value="Investment (Interest Only)">Investment (Interest Only)</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="goToStage(2)">Submit to Origination →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Summary Sidebar -->
+      <div>
+        <div class="card">
+          <h2>Live Application Summary</h2>
+          <div class="metric-row"><span>Applicant</span><span class="metric-val" id="sum-name">Liam Mitchell</span></div>
+          <div class="metric-row"><span>Loan Amount</span><span class="metric-val" id="sum-loan">$760,000</span></div>
+          <div class="metric-row"><span>Property Value</span><span class="metric-val" id="sum-prop">$950,000</span></div>
+          <div class="metric-row"><span>LVR</span><span class="metric-val" id="sum-lvr">80.0%</span></div>
+          <div class="metric-row"><span>LMI Required?</span><span id="sum-lmi"><span class="badge badge-green">No (≤ 80% LVR)</span></span></div>
+          <div class="metric-row"><span>Est. Monthly Repayment</span><span class="metric-val" id="sum-repay">$4,650</span></div>
+          <div class="metric-row"><span>DTI Ratio</span><span class="metric-val" id="sum-dti">5.2x</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 2: ORIGINATION -->
+  <div id="stage-2" class="hidden">
+    <div class="card">
+      <h2>Risk, Legal &amp; Compliance Verification</h2>
+      <p style="font-size:13px; color:var(--muted); margin-top:0;">
+        Toggle each verification gate below to simulate credit, risk, and compliance sign-off.
+      </p>
+
+      <div class="check-item">
+        <div>
+          <strong>1. KYC / AML &amp; Identity Verification</strong>
+          <span>Driver's Licence &amp; Passport verified via DVS</span>
+        </div>
+        <button class="btn-small btn-secondary" id="chk-kyc" onclick="toggleCheck('kyc')">Pending</button>
+      </div>
+
+      <div class="check-item">
+        <div>
+          <strong>2. Credit Bureau &amp; Responsible Lending (NCCP)</strong>
+          <span>Equifax score check &amp; HEM benchmark expense review</span>
+        </div>
+        <button class="btn-small btn-secondary" id="chk-credit" onclick="toggleCheck('credit')">Pending</button>
+      </div>
+
+      <div class="check-item">
+        <div>
+          <strong>3. APRA Serviceability Stress Test (+3.0% Buffer)</strong>
+          <span>Assessed at 9.19% p.a. against net monthly surplus</span>
+        </div>
+        <button class="btn-small btn-secondary" id="chk-apra" onclick="toggleCheck('apra')">Pending</button>
+      </div>
+
+      <div class="check-item">
+        <div>
+          <strong>4. Security Property Valuation &amp; Title Check</strong>
+          <span>CoreLogic AVM / Physical valuation &amp; encumbrance search</span>
+        </div>
+        <button class="btn-small btn-secondary" id="chk-val" onclick="toggleCheck('val')">Pending</button>
+      </div>
+
+      <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Origination Decision: </strong>
+          <span id="orig-status" class="badge badge-amber">In Assessment (0/4 Verified)</span>
+        </div>
+        <div class="btn-row" style="margin:0;">
+          <button class="btn-secondary" onclick="goToStage(1)">← Back to Capture</button>
+          <button class="btn-primary" id="btn-to-fulfill" onclick="goToStage(3)">Approve &amp; Move to Fulfillment →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 3: FULFILLMENT -->
+  <div id="stage-3" class="hidden">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Home Loan Account &amp; PEXA Settlement</h2>
+        <div class="check-item">
+          <div>
+            <strong>1. Loan Offer Documents E-Signed</strong>
+            <span>Mortgage contract &amp; direct debit authority executed</span>
+          </div>
+          <span class="badge badge-green">Completed</span>
+        </div>
+        <div class="check-item">
+          <div>
+            <strong>2. Core Banking Account Provisioned</strong>
+            <span>BSB: 062-000 | Loan Acc: 4829 1044 | Linked Offset: 4829 1052</span>
+          </div>
+          <span class="badge badge-green">Created</span>
+        </div>
+        <div class="check-item">
+          <div>
+            <strong>3. PEXA Workspace &amp; Settlement</strong>
+            <span>Solicitor sign-off &amp; title transfer scheduled</span>
+          </div>
+          <span id="pexa-badge" class="badge badge-amber">Ready to Settle</span>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="goToStage(2)">← Back to Origination</button>
+          <button class="btn-success" id="btn-settle" onclick="completeSettlement()">Complete Settlement &amp; Activate Loan</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Fulfillment Status</h2>
+        <div class="metric-row"><span>Loan Status</span><span id="final-status" class="badge badge-amber">Pre-Settlement</span></div>
+        <div class="metric-row"><span>BSB / Account</span><span class="metric-val">062-000 / 4829 1044</span></div>
+        <div class="metric-row"><span>Offset Linked</span><span class="metric-val">Yes (100% Offset)</span></div>
+        <div class="metric-row"><span>Settlement Channel</span><span class="metric-val">PEXA</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const checks = { kyc: false, credit: false, apra: false, val: false };
+
+  function fmtAUD(n) {
+    return "$" + Number(n || 0).toLocaleString("en-AU", { maximumFractionDigits: 0 });
+  }
+
+  function updateSummary() {
+    const name = document.getElementById("applicantName").value || "—";
+    const income = Number(document.getElementById("annualIncome").value) || 1;
+    const prop = Number(document.getElementById("propertyValue").value) || 1;
+    const loan = Number(document.getElementById("loanAmount").value) || 0;
+
+    const lvr = (loan / prop) * 100;
+    const dti = loan / income;
+
+    // Est. 30-year P&I monthly repayment at 6.19%
+    const r = 0.0619 / 12;
+    const n = 360;
+    const repay = loan * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+
+    document.getElementById("sum-name").textContent = name;
+    document.getElementById("sum-loan").textContent = fmtAUD(loan);
+    document.getElementById("sum-prop").textContent = fmtAUD(prop);
+    document.getElementById("sum-lvr").textContent = lvr.toFixed(1) + "%";
+    document.getElementById("sum-repay").textContent = fmtAUD(repay);
+    document.getElementById("sum-dti").textContent = dti.toFixed(1) + "x";
+
+    const lmiEl = document.getElementById("sum-lmi");
+    if (lvr > 80) {
+      lmiEl.innerHTML = '<span class="badge badge-red">Yes (&gt; 80% LVR)</span>';
+    } else {
+      lmiEl.innerHTML = '<span class="badge badge-green">No (≤ 80% LVR)</span>';
+    }
+  }
+
+  function goToStage(num) {
+    [1, 2, 3].forEach(i => {
+      document.getElementById("stage-" + i).classList.toggle("hidden", i !== num);
+      const tab = document.getElementById("tab-" + i);
+      tab.classList.remove("active");
+      if (i === num) tab.classList.add("active");
+      if (i < num) tab.classList.add("completed");
+    });
+  }
+
+  function toggleCheck(key) {
+    checks[key] = !checks[key];
+    const btn = document.getElementById("chk-" + key);
+    if (checks[key]) {
+      btn.textContent = "Verified ✓";
+      btn.className = "btn-small btn-success";
+    } else {
+      btn.textContent = "Pending";
+      btn.className = "btn-small btn-secondary";
+    }
+
+    const done = Object.values(checks).filter(Boolean).length;
+    const status = document.getElementById("orig-status");
+    if (done === 4) {
+      status.textContent = "Unconditionally Approved (4/4)";
+      status.className = "badge badge-green";
+    } else {
+      status.textContent = `In Assessment (${done}/4 Verified)`;
+      status.className = "badge badge-amber";
+    }
+  }
+
+  function completeSettlement() {
+    document.getElementById("pexa-badge").textContent = "Settled ✓";
+    document.getElementById("pexa-badge").className = "badge badge-green";
+    document.getElementById("final-status").textContent = "Active Home Loan";
+    document.getElementById("final-status").className = "badge badge-green";
+    document.getElementById("btn-settle").textContent = "Loan Activated ✓";
+    document.getElementById("btn-settle").disabled = true;
+    document.getElementById("tab-3").classList.add("completed");
+  }
+
+  updateSummary();
+</script>
+</body>
+</html>
