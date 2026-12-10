@@ -36,7 +36,7 @@
     header h1 { margin: 0; font-size: 18px; font-weight: 600; }
     .app-id { font-size: 13px; background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 999px; }
 
-    .container { max-width: 1020px; margin: 24px auto; padding: 0 20px 60px; }
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 20px 60px; }
 
     /* Stepper */
     .stepper {
@@ -60,8 +60,8 @@
     .step-title { font-size: 15px; font-weight: 600; margin-top: 2px; }
 
     /* Cards & Layout */
-    .grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
-    @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-2 { display: grid; grid-template-columns: 2.1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--card);
@@ -70,41 +70,55 @@
       padding: 20px;
       margin-bottom: 18px;
     }
-    .card h2 { margin: 0 0 14px; font-size: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .card-header h2 { margin: 0; font-size: 16px; }
+    .card h2.plain { margin: 0 0 14px; font-size: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+
+    .sticky-sidebar { position: sticky; top: 20px; }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-grid-3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 8px; align-items: end; margin-bottom: 8px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
     label { font-size: 12px; font-weight: 600; color: var(--muted); }
     input, select {
-      padding: 9px 10px;
+      padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 6px;
-      font-size: 14px;
+      font-size: 13px;
+      width: 100%;
     }
     input:focus, select:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
 
     /* Summary & Badges */
-    .metric-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eef1f5; font-size: 14px; }
+    .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eef1f5; font-size: 13px; }
     .metric-row:last-child { border-bottom: none; }
     .metric-val { font-weight: 700; }
 
     .badge {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
     }
     .badge-green { background: var(--green-bg); color: var(--green); }
     .badge-amber { background: var(--amber-bg); color: var(--amber); }
     .badge-red { background: var(--red-bg); color: var(--red); }
 
-    /* Checklist */
+    /* Checklist & Docs */
     .check-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       padding: 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -113,13 +127,16 @@
     .check-item strong { display: block; font-size: 14px; }
     .check-item span { font-size: 12px; color: var(--muted); }
 
+    .doc-actions { display: flex; align-items: center; gap: 8px; }
+    .file-pill { font-size: 11px; color: var(--blue); background: var(--blue-light); padding: 3px 8px; border-radius: 5px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
     /* Buttons */
     .btn-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
     button {
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 6px;
       border: none;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -127,7 +144,28 @@
     .btn-primary:hover { background: #174d8a; }
     .btn-secondary { background: #e4e7eb; color: var(--text); }
     .btn-success { background: var(--green); color: #fff; }
-    .btn-small { padding: 6px 12px; font-size: 12px; }
+    .btn-danger { background: var(--red-bg); color: var(--red); padding: 7px 10px; }
+    .btn-small { padding: 6px 11px; font-size: 12px; }
+
+    .toggle-switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+      cursor: pointer;
+    }
+    .toggle-switch input { width: auto; cursor: pointer; }
+
+    .sub-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd2d9;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .sub-box h3 { margin: 0 0 10px; font-size: 13px; color: var(--navy); text-transform: uppercase; letter-spacing: 0.4px; }
 
     .hidden { display: none; }
   </style>
@@ -144,7 +182,7 @@
   <div class="stepper">
     <div class="step-tab active" id="tab-1" onclick="goToStage(1)">
       <div class="step-num">Stage 1</div>
-      <div class="step-title">Application Capture</div>
+      <div class="step-title">Application &amp; Financial Capture</div>
     </div>
     <div class="step-tab" id="tab-2" onclick="goToStage(2)">
       <div class="step-num">Stage 2</div>
@@ -160,15 +198,23 @@
   <div id="stage-1">
     <div class="grid-2">
       <div>
+        <!-- 1. Applicants & Income -->
         <div class="card">
-          <h2>1. Applicant Details</h2>
+          <div class="card-header">
+            <h2>1. Applicants &amp; Income Details</h2>
+            <label class="toggle-switch">
+              <input type="checkbox" id="hasCoBorrower" onchange="toggleCoBorrower()" />
+              + Add Co-Borrower
+            </label>
+          </div>
+
           <div class="form-grid">
             <div class="form-group">
               <label>Primary Applicant Name</label>
               <input id="applicantName" type="text" value="Liam Mitchell" oninput="updateSummary()" />
             </div>
             <div class="form-group">
-              <label>Employment Type</label>
+              <label>Primary Employment Type</label>
               <select id="employmentType" onchange="updateSummary()">
                 <option value="PAYG Full-Time">PAYG Full-Time</option>
                 <option value="Self-Employed">Self-Employed (ABN)</option>
@@ -176,18 +222,96 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Gross Annual Income (AUD)</label>
-              <input id="annualIncome" type="number" value="145000" oninput="updateSummary()" />
+              <label>Primary Gross Annual Base Income (AUD)</label>
+              <input id="annualIncome" type="number" value="135000" oninput="updateSummary()" />
             </div>
             <div class="form-group">
-              <label>Monthly Living &amp; Debt Expenses (AUD)</label>
-              <input id="monthlyExpenses" type="number" value="3200" oninput="updateSummary()" />
+              <label>Other Taxable Income (Bonus / Rental AUD)</label>
+              <input id="otherIncome" type="number" value="10000" oninput="updateSummary()" />
+            </div>
+          </div>
+
+          <!-- Co-Borrower Sub-panel -->
+          <div id="coBorrowerSection" class="sub-box hidden">
+            <h3>Co-Borrower Details</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Co-Borrower Full Name</label>
+                <input id="coName" type="text" value="Chloe Mitchell" oninput="updateSummary()" />
+              </div>
+              <div class="form-group">
+                <label>Co-Borrower Employment Type</label>
+                <select id="coEmployment" onchange="updateSummary()">
+                  <option value="PAYG Full-Time">PAYG Full-Time</option>
+                  <option value="PAYG Part-Time">PAYG Part-Time</option>
+                  <option value="Self-Employed">Self-Employed (ABN)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Co-Borrower Gross Annual Income (AUD)</label>
+                <input id="coIncome" type="number" value="95000" oninput="updateSummary()" />
+              </div>
+              <div class="form-group">
+                <label>Relationship to Primary Applicant</label>
+                <select id="coRelation">
+                  <option value="Spouse / De Facto">Spouse / De Facto</option>
+                  <option value="Family Member">Family Member</option>
+                  <option value="Co-Investor">Co-Investor</option>
+                </select>
+              </div>
             </div>
           </div>
         </div>
 
+        <!-- 2. Monthly Household Expenses -->
         <div class="card">
-          <h2>2. Product &amp; Security Details</h2>
+          <h2 class="plain">2. Monthly Living Expenses &amp; Commitments</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>General Living Expenses (Groceries, Utilities, Transport)</label>
+              <input id="expLiving" type="number" value="2600" oninput="updateSummary()" />
+            </div>
+            <div class="form-group">
+              <label>Existing Housing / Rent &amp; Childcare Costs (Monthly)</label>
+              <input id="expHousing" type="number" value="600" oninput="updateSummary()" />
+            </div>
+            <div class="form-group">
+              <label>Private Health, Insurance &amp; Subscriptions (Monthly)</label>
+              <input id="expInsurance" type="number" value="450" oninput="updateSummary()" />
+            </div>
+            <div class="form-group">
+              <label>Existing Loan &amp; Credit Card Repayments (Monthly)</label>
+              <input id="expDebt" type="number" value="550" oninput="updateSummary()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Assets & Liabilities -->
+        <div class="card">
+          <div class="card-header">
+            <h2>3. Assets &amp; Liabilities Statement</h2>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:13px; color:var(--green);">Assets (Savings, Super, Property, Shares)</strong>
+              <button class="btn-small btn-secondary" onclick="addAssetRow()">+ Add Asset</button>
+            </div>
+            <div id="assetList"></div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:13px; color:var(--red);">Liabilities (Credit Cards, Car Loans, HECS-HELP)</strong>
+              <button class="btn-small btn-secondary" onclick="addLiabilityRow()">+ Add Liability</button>
+            </div>
+            <div id="liabilityList"></div>
+          </div>
+        </div>
+
+        <!-- 4. Product & Security Details -->
+        <div class="card">
+          <h2 class="plain">4. Product &amp; Security Property Details</h2>
           <div class="form-grid">
             <div class="form-group full">
               <label>Security Property Address</label>
@@ -218,204 +342,28 @@
               </select>
             </div>
           </div>
-          <div class="btn-row">
-            <button class="btn-primary" onclick="goToStage(2)">Submit to Origination →</button>
-          </div>
         </div>
-      </div>
 
-      <!-- Live Summary Sidebar -->
-      <div>
+        <!-- 5. Document Upload -->
         <div class="card">
-          <h2>Live Application Summary</h2>
-          <div class="metric-row"><span>Applicant</span><span class="metric-val" id="sum-name">Liam Mitchell</span></div>
-          <div class="metric-row"><span>Loan Amount</span><span class="metric-val" id="sum-loan">$760,000</span></div>
-          <div class="metric-row"><span>Property Value</span><span class="metric-val" id="sum-prop">$950,000</span></div>
-          <div class="metric-row"><span>LVR</span><span class="metric-val" id="sum-lvr">80.0%</span></div>
-          <div class="metric-row"><span>LMI Required?</span><span id="sum-lmi"><span class="badge badge-green">No (≤ 80% LVR)</span></span></div>
-          <div class="metric-row"><span>Est. Monthly Repayment</span><span class="metric-val" id="sum-repay">$4,650</span></div>
-          <div class="metric-row"><span>DTI Ratio</span><span class="metric-val" id="sum-dti">5.2x</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+          <h2 class="plain">5. Supporting Document Upload</h2>
+          <p style="font-size:12px; color:var(--muted); margin-top:0;">
+            Upload verification documents for Primary Applicant (and Co-Borrower if applicable).
+          </p>
 
-  <!-- STAGE 2: ORIGINATION -->
-  <div id="stage-2" class="hidden">
-    <div class="card">
-      <h2>Risk, Legal &amp; Compliance Verification</h2>
-      <p style="font-size:13px; color:var(--muted); margin-top:0;">
-        Toggle each verification gate below to simulate credit, risk, and compliance sign-off.
-      </p>
-
-      <div class="check-item">
-        <div>
-          <strong>1. KYC / AML &amp; Identity Verification</strong>
-          <span>Driver's Licence &amp; Passport verified via DVS</span>
-        </div>
-        <button class="btn-small btn-secondary" id="chk-kyc" onclick="toggleCheck('kyc')">Pending</button>
-      </div>
-
-      <div class="check-item">
-        <div>
-          <strong>2. Credit Bureau &amp; Responsible Lending (NCCP)</strong>
-          <span>Equifax score check &amp; HEM benchmark expense review</span>
-        </div>
-        <button class="btn-small btn-secondary" id="chk-credit" onclick="toggleCheck('credit')">Pending</button>
-      </div>
-
-      <div class="check-item">
-        <div>
-          <strong>3. APRA Serviceability Stress Test (+3.0% Buffer)</strong>
-          <span>Assessed at 9.19% p.a. against net monthly surplus</span>
-        </div>
-        <button class="btn-small btn-secondary" id="chk-apra" onclick="toggleCheck('apra')">Pending</button>
-      </div>
-
-      <div class="check-item">
-        <div>
-          <strong>4. Security Property Valuation &amp; Title Check</strong>
-          <span>CoreLogic AVM / Physical valuation &amp; encumbrance search</span>
-        </div>
-        <button class="btn-small btn-secondary" id="chk-val" onclick="toggleCheck('val')">Pending</button>
-      </div>
-
-      <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <strong>Origination Decision: </strong>
-          <span id="orig-status" class="badge badge-amber">In Assessment (0/4 Verified)</span>
-        </div>
-        <div class="btn-row" style="margin:0;">
-          <button class="btn-secondary" onclick="goToStage(1)">← Back to Capture</button>
-          <button class="btn-primary" id="btn-to-fulfill" onclick="goToStage(3)">Approve &amp; Move to Fulfillment →</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- STAGE 3: FULFILLMENT -->
-  <div id="stage-3" class="hidden">
-    <div class="grid-2">
-      <div class="card">
-        <h2>Home Loan Account &amp; PEXA Settlement</h2>
-        <div class="check-item">
-          <div>
-            <strong>1. Loan Offer Documents E-Signed</strong>
-            <span>Mortgage contract &amp; direct debit authority executed</span>
+          <div class="check-item">
+            <div>
+              <strong>1. Photo ID (Australian Driver's Licence / Passport)</strong>
+              <span>Required for DVS KYC/AML identity verification</span>
+            </div>
+            <div class="doc-actions">
+              <span id="doc-name-id" class="file-pill hidden"></span>
+              <input type="file" id="file-id" class="hidden" onchange="handleFileUpload('id', this)" />
+              <button class="btn-small btn-secondary" id="btn-doc-id" onclick="document.getElementById('file-id').click()">Upload File</button>
+            </div>
           </div>
-          <span class="badge badge-green">Completed</span>
-        </div>
-        <div class="check-item">
-          <div>
-            <strong>2. Core Banking Account Provisioned</strong>
-            <span>BSB: 062-000 | Loan Acc: 4829 1044 | Linked Offset: 4829 1052</span>
-          </div>
-          <span class="badge badge-green">Created</span>
-        </div>
-        <div class="check-item">
-          <div>
-            <strong>3. PEXA Workspace &amp; Settlement</strong>
-            <span>Solicitor sign-off &amp; title transfer scheduled</span>
-          </div>
-          <span id="pexa-badge" class="badge badge-amber">Ready to Settle</span>
-        </div>
 
-        <div class="btn-row">
-          <button class="btn-secondary" onclick="goToStage(2)">← Back to Origination</button>
-          <button class="btn-success" id="btn-settle" onclick="completeSettlement()">Complete Settlement &amp; Activate Loan</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Fulfillment Status</h2>
-        <div class="metric-row"><span>Loan Status</span><span id="final-status" class="badge badge-amber">Pre-Settlement</span></div>
-        <div class="metric-row"><span>BSB / Account</span><span class="metric-val">062-000 / 4829 1044</span></div>
-        <div class="metric-row"><span>Offset Linked</span><span class="metric-val">Yes (100% Offset)</span></div>
-        <div class="metric-row"><span>Settlement Channel</span><span class="metric-val">PEXA</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  const checks = { kyc: false, credit: false, apra: false, val: false };
-
-  function fmtAUD(n) {
-    return "$" + Number(n || 0).toLocaleString("en-AU", { maximumFractionDigits: 0 });
-  }
-
-  function updateSummary() {
-    const name = document.getElementById("applicantName").value || "—";
-    const income = Number(document.getElementById("annualIncome").value) || 1;
-    const prop = Number(document.getElementById("propertyValue").value) || 1;
-    const loan = Number(document.getElementById("loanAmount").value) || 0;
-
-    const lvr = (loan / prop) * 100;
-    const dti = loan / income;
-
-    // Est. 30-year P&I monthly repayment at 6.19%
-    const r = 0.0619 / 12;
-    const n = 360;
-    const repay = loan * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-
-    document.getElementById("sum-name").textContent = name;
-    document.getElementById("sum-loan").textContent = fmtAUD(loan);
-    document.getElementById("sum-prop").textContent = fmtAUD(prop);
-    document.getElementById("sum-lvr").textContent = lvr.toFixed(1) + "%";
-    document.getElementById("sum-repay").textContent = fmtAUD(repay);
-    document.getElementById("sum-dti").textContent = dti.toFixed(1) + "x";
-
-    const lmiEl = document.getElementById("sum-lmi");
-    if (lvr > 80) {
-      lmiEl.innerHTML = '<span class="badge badge-red">Yes (&gt; 80% LVR)</span>';
-    } else {
-      lmiEl.innerHTML = '<span class="badge badge-green">No (≤ 80% LVR)</span>';
-    }
-  }
-
-  function goToStage(num) {
-    [1, 2, 3].forEach(i => {
-      document.getElementById("stage-" + i).classList.toggle("hidden", i !== num);
-      const tab = document.getElementById("tab-" + i);
-      tab.classList.remove("active");
-      if (i === num) tab.classList.add("active");
-      if (i < num) tab.classList.add("completed");
-    });
-  }
-
-  function toggleCheck(key) {
-    checks[key] = !checks[key];
-    const btn = document.getElementById("chk-" + key);
-    if (checks[key]) {
-      btn.textContent = "Verified ✓";
-      btn.className = "btn-small btn-success";
-    } else {
-      btn.textContent = "Pending";
-      btn.className = "btn-small btn-secondary";
-    }
-
-    const done = Object.values(checks).filter(Boolean).length;
-    const status = document.getElementById("orig-status");
-    if (done === 4) {
-      status.textContent = "Unconditionally Approved (4/4)";
-      status.className = "badge badge-green";
-    } else {
-      status.textContent = `In Assessment (${done}/4 Verified)`;
-      status.className = "badge badge-amber";
-    }
-  }
-
-  function completeSettlement() {
-    document.getElementById("pexa-badge").textContent = "Settled ✓";
-    document.getElementById("pexa-badge").className = "badge badge-green";
-    document.getElementById("final-status").textContent = "Active Home Loan";
-    document.getElementById("final-status").className = "badge badge-green";
-    document.getElementById("btn-settle").textContent = "Loan Activated ✓";
-    document.getElementById("btn-settle").disabled = true;
-    document.getElementById("tab-3").classList.add("completed");
-  }
-
-  updateSummary();
-</script>
-</body>
-</html>
+          <div class="check-item">
+            <div>
+              <strong>2. Income Verification (2x Recent Payslips / ATO Notice of Assessment)</strong>
+              <span>Confirms base salary,
