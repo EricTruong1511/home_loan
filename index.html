@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AU Home Loan Platform — Interactive Prototype</title>
+  <title>AU Home Loan Platform — Multi-Facility & Multi-Security Prototype</title>
   <style>
     :root {
       --navy: #0f2537;
@@ -36,7 +36,7 @@
     header h1 { margin: 0; font-size: 18px; font-weight: 600; }
     .app-id { font-size: 13px; background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 999px; }
 
-    .container { max-width: 1120px; margin: 24px auto; padding: 0 20px 60px; }
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 20px 60px; }
 
     /* Stepper */
     .stepper {
@@ -60,8 +60,8 @@
     .step-title { font-size: 15px; font-weight: 600; margin-top: 2px; }
 
     /* Cards & Layout */
-    .grid-2 { display: grid; grid-template-columns: 2.1fr 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-2 { display: grid; grid-template-columns: 2.2fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--card);
@@ -77,6 +77,7 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
       margin-bottom: 14px;
+      gap: 10px;
     }
     .card-header h2 { margin: 0; font-size: 16px; }
     .card h2.plain { margin: 0 0 14px; font-size: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
@@ -87,18 +88,39 @@
     .form-grid-3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 8px; align-items: end; margin-bottom: 8px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
-    label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    label { font-size: 11px; font-weight: 600; color: var(--muted); }
     input, select {
       padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 6px;
       font-size: 13px;
       width: 100%;
+      background: #fff;
     }
     input:focus, select:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
 
+    /* Multi-Entity Item Boxes (Securities & Facilities) */
+    .entity-card {
+      border: 1px solid #d0d7de;
+      background: #fafbfc;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .entity-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e5e9f0;
+    }
+    .entity-title { font-size: 13px; font-weight: 700; color: var(--navy); }
+    .entity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 720px) { .entity-grid { grid-template-columns: 1fr; } }
+
     /* Summary & Badges */
-    .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eef1f5; font-size: 13px; }
+    .metric-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #eef1f5; font-size: 13px; }
     .metric-row:last-child { border-bottom: none; }
     .metric-val { font-weight: 700; }
 
@@ -109,6 +131,7 @@
       font-size: 11px;
       font-weight: 600;
     }
+    .badge-blue { background: var(--blue-light); color: var(--blue); }
     .badge-green { background: var(--green-bg); color: var(--green); }
     .badge-amber { background: var(--amber-bg); color: var(--amber); }
     .badge-red { background: var(--red-bg); color: var(--red); }
@@ -144,7 +167,7 @@
     .btn-primary:hover { background: #174d8a; }
     .btn-secondary { background: #e4e7eb; color: var(--text); }
     .btn-success { background: var(--green); color: #fff; }
-    .btn-danger { background: var(--red-bg); color: var(--red); padding: 7px 10px; }
+    .btn-danger { background: var(--red-bg); color: var(--red); padding: 5px 9px; font-size: 12px; }
     .btn-small { padding: 6px 11px; font-size: 12px; }
 
     .toggle-switch {
@@ -165,7 +188,11 @@
       padding: 14px;
       margin-top: 14px;
     }
-    .sub-box h3 { margin: 0 0 10px; font-size: 13px; color: var(--navy); text-transform: uppercase; letter-spacing: 0.4px; }
+    .sub-box h3 { margin: 0 0 10px; font-size: 12px; color: var(--navy); text-transform: uppercase; letter-spacing: 0.4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; color: var(--muted); font-size: 11px; text-transform: uppercase; }
 
     .hidden { display: none; }
   </style>
@@ -173,7 +200,7 @@
 <body>
 
 <header>
-  <h1>AU Home Loan Platform</h1>
+  <h1>AU Home Loan Platform <span style="font-weight:400; opacity:0.8; font-size:14px;">| CBA &amp; NAB Multi-Facility Standard</span></h1>
   <div class="app-id">Application #HL-2026-8841</div>
 </header>
 
@@ -182,15 +209,15 @@
   <div class="stepper">
     <div class="step-tab active" id="tab-1" onclick="goToStage(1)">
       <div class="step-num">Stage 1</div>
-      <div class="step-title">Application &amp; Financial Capture</div>
+      <div class="step-title">Application &amp; Deal Structuring</div>
     </div>
     <div class="step-tab" id="tab-2" onclick="goToStage(2)">
       <div class="step-num">Stage 2</div>
-      <div class="step-title">Origination &amp; Verification</div>
+      <div class="step-title">Origination &amp; Credit Assessment</div>
     </div>
     <div class="step-tab" id="tab-3" onclick="goToStage(3)">
       <div class="step-num">Stage 3</div>
-      <div class="step-title">Fulfillment &amp; Settlement</div>
+      <div class="step-title">Multi-Account Fulfillment &amp; PEXA</div>
     </div>
   </div>
 
@@ -223,11 +250,11 @@
             </div>
             <div class="form-group">
               <label>Primary Gross Annual Base Income (AUD)</label>
-              <input id="annualIncome" type="number" value="135000" oninput="updateSummary()" />
+              <input id="annualIncome" type="number" value="165000" oninput="updateSummary()" />
             </div>
             <div class="form-group">
               <label>Other Taxable Income (Bonus / Rental AUD)</label>
-              <input id="otherIncome" type="number" value="10000" oninput="updateSummary()" />
+              <input id="otherIncome" type="number" value="28000" oninput="updateSummary()" />
             </div>
           </div>
 
@@ -249,7 +276,7 @@
               </div>
               <div class="form-group">
                 <label>Co-Borrower Gross Annual Income (AUD)</label>
-                <input id="coIncome" type="number" value="95000" oninput="updateSummary()" />
+                <input id="coIncome" type="number" value="110000" oninput="updateSummary()" />
               </div>
               <div class="form-group">
                 <label>Relationship to Primary Applicant</label>
@@ -263,38 +290,68 @@
           </div>
         </div>
 
-        <!-- 2. Monthly Household Expenses -->
+        <!-- 2. Multi-Security Portfolio -->
         <div class="card">
-          <h2 class="plain">2. Monthly Living Expenses &amp; Commitments</h2>
+          <div class="card-header">
+            <h2>2. Security Properties (Multi-Security Collateral)</h2>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <select id="collateralStructure" onchange="updateSummary()" style="width:auto; font-weight:600;">
+                <option value="Cross-Collateralised">Structure: Cross-Collateralised Pool</option>
+                <option value="Stand-Alone Securities">Structure: Stand-Alone Securities</option>
+              </select>
+              <button type="button" class="btn-small btn-primary" onclick="addSecurity()">+ Add Security</button>
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-top:0;">
+            Capture one or multiple properties securing this application (e.g., new purchase + existing equity property).
+          </p>
+          <div id="securityList"></div>
+        </div>
+
+        <!-- 3. Multi-Product / Split Loan Facilities -->
+        <div class="card">
+          <div class="card-header">
+            <h2>3. Loan Facilities / Product Splits (Multi-Product)</h2>
+            <button type="button" class="btn-small btn-primary" onclick="addFacility()">+ Add Loan Split</button>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-top:0;">
+            Structure multiple loan accounts (e.g., Fixed + Variable with Offset, or Owner-Occupied vs. Investment purpose) and link each split to a security.
+          </p>
+          <div id="facilityList"></div>
+        </div>
+
+        <!-- 4. Monthly Living Expenses -->
+        <div class="card">
+          <h2 class="plain">4. Monthly Living Expenses &amp; Commitments</h2>
           <div class="form-grid">
             <div class="form-group">
               <label>General Living Expenses (Groceries, Utilities, Transport)</label>
-              <input id="expLiving" type="number" value="2600" oninput="updateSummary()" />
+              <input id="expLiving" type="number" value="2800" oninput="updateSummary()" />
             </div>
             <div class="form-group">
-              <label>Existing Housing / Rent &amp; Childcare Costs (Monthly)</label>
-              <input id="expHousing" type="number" value="600" oninput="updateSummary()" />
+              <label>Property Rates, Strata &amp; Childcare Costs (Monthly)</label>
+              <input id="expHousing" type="number" value="750" oninput="updateSummary()" />
             </div>
             <div class="form-group">
               <label>Private Health, Insurance &amp; Subscriptions (Monthly)</label>
-              <input id="expInsurance" type="number" value="450" oninput="updateSummary()" />
+              <input id="expInsurance" type="number" value="480" oninput="updateSummary()" />
             </div>
             <div class="form-group">
-              <label>Existing Loan &amp; Credit Card Repayments (Monthly)</label>
+              <label>Existing Non-Refinanced Debt Repayments (Monthly)</label>
               <input id="expDebt" type="number" value="550" oninput="updateSummary()" />
             </div>
           </div>
         </div>
 
-        <!-- 3. Assets & Liabilities -->
+        <!-- 5. Assets & Liabilities -->
         <div class="card">
           <div class="card-header">
-            <h2>3. Assets &amp; Liabilities Statement</h2>
+            <h2>5. Assets &amp; Liabilities Statement</h2>
           </div>
 
           <div style="margin-bottom: 16px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong style="font-size:13px; color:var(--green);">Assets (Savings, Super, Property, Shares)</strong>
+              <strong style="font-size:13px; color:var(--green);">Non-Security Assets (Savings, Super, Shares, Vehicles)</strong>
               <button type="button" class="btn-small btn-secondary" onclick="addAssetRow()">+ Add Asset</button>
             </div>
             <div id="assetList"></div>
@@ -309,48 +366,9 @@
           </div>
         </div>
 
-        <!-- 4. Product & Security Details -->
+        <!-- 6. Document Upload -->
         <div class="card">
-          <h2 class="plain">4. Product &amp; Security Property Details</h2>
-          <div class="form-grid">
-            <div class="form-group full">
-              <label>Security Property Address</label>
-              <input id="propertyAddress" type="text" value="42 Banksia St, Parramatta NSW 2150" oninput="updateSummary()" />
-            </div>
-            <div class="form-group">
-              <label>Estimated Property Value (AUD)</label>
-              <input id="propertyValue" type="number" value="950000" oninput="updateSummary()" />
-            </div>
-            <div class="form-group">
-              <label>Requested Loan Amount (AUD)</label>
-              <input id="loanAmount" type="number" value="760000" oninput="updateSummary()" />
-            </div>
-            <div class="form-group">
-              <label>Loan Product</label>
-              <select id="loanProduct" onchange="updateSummary()">
-                <option value="Standard Variable (6.19% p.a.)">Standard Variable (6.19% p.a.)</option>
-                <option value="2-Year Fixed (5.99% p.a.)">2-Year Fixed (5.99% p.a.)</option>
-                <option value="Basic Variable (6.04% p.a.)">Basic Variable (6.04% p.a.)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Occupancy Purpose</label>
-              <select id="occupancy" onchange="updateSummary()">
-                <option value="Owner-Occupied (P&I)">Owner-Occupied (P&amp;I)</option>
-                <option value="Investment (P&I)">Investment (P&amp;I)</option>
-                <option value="Investment (Interest Only)">Investment (Interest Only)</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. Document Upload -->
-        <div class="card">
-          <h2 class="plain">5. Supporting Document Upload</h2>
-          <p style="font-size:12px; color:var(--muted); margin-top:0;">
-            Upload verification documents for Primary Applicant (and Co-Borrower if applicable).
-          </p>
-
+          <h2 class="plain">6. Supporting Document Upload</h2>
           <div class="check-item">
             <div>
               <strong>1. Photo ID (Australian Driver's Licence / Passport)</strong>
@@ -366,7 +384,7 @@
           <div class="check-item">
             <div>
               <strong>2. Income Verification (2x Recent Payslips / ATO Notice of Assessment)</strong>
-              <span>Confirms base salary, YTD earnings, and employment tenure</span>
+              <span>Confirms base salary, rental/bonus income, and employment tenure</span>
             </div>
             <div class="doc-actions">
               <span id="doc-name-income" class="file-pill hidden"></span>
@@ -389,8 +407,8 @@
 
           <div class="check-item">
             <div>
-              <strong>4. Contract of Sale (Front Page &amp; Security Details)</strong>
-              <span>Confirms purchase price, vendor details, and settlement period</span>
+              <strong>4. Contract(s) of Sale &amp; Existing Rates Notices</strong>
+              <span>Confirms purchase price, vendor details, and existing security ownership</span>
             </div>
             <div class="doc-actions">
               <span id="doc-name-contract" class="file-pill hidden"></span>
@@ -400,7 +418,7 @@
           </div>
 
           <div class="btn-row">
-            <button type="button" class="btn-primary" onclick="goToStage(2)">Submit Application &amp; Docs to Origination →</button>
+            <button type="button" class="btn-primary" onclick="goToStage(2)">Submit Multi-Facility Deal to Origination →</button>
           </div>
         </div>
       </div>
@@ -408,20 +426,23 @@
       <!-- Live Summary Sidebar -->
       <div class="sticky-sidebar">
         <div class="card">
-          <h2 class="plain">Live Application Summary</h2>
+          <h2 class="plain">Live Deal &amp; LVR Summary</h2>
           <div class="metric-row"><span>Applicant(s)</span><span class="metric-val" id="sum-name" style="text-align:right;">Liam Mitchell</span></div>
-          <div class="metric-row"><span>Combined Gross Income</span><span class="metric-val" id="sum-income">$145,000 / yr</span></div>
-          <div class="metric-row"><span>Monthly Expenses</span><span class="metric-val" id="sum-exp">$4,200 / mo</span></div>
-          <div class="metric-row"><span>Total Assets</span><span class="metric-val" id="sum-assets" style="color:var(--green);">$345,000</span></div>
-          <div class="metric-row"><span>Total Liabilities</span><span class="metric-val" id="sum-liab" style="color:var(--red);">$38,000</span></div>
-          <div class="metric-row"><span>Net Position</span><span class="metric-val" id="sum-net">$307,000</span></div>
-          <hr style="border:none; border-top:1px solid var(--border); margin:10px 0;" />
-          <div class="metric-row"><span>Requested Loan</span><span class="metric-val" id="sum-loan">$760,000</span></div>
-          <div class="metric-row"><span>Property Value</span><span class="metric-val" id="sum-prop">$950,000</span></div>
-          <div class="metric-row"><span>LVR</span><span class="metric-val" id="sum-lvr">80.0%</span></div>
+          <div class="metric-row"><span>Combined Gross Income</span><span class="metric-val" id="sum-income">$193,000 / yr</span></div>
+          <div class="metric-row"><span>Monthly Expenses</span><span class="metric-val" id="sum-exp">$4,580 / mo</span></div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:8px 0;" />
+          <div class="metric-row"><span>Securities Count</span><span class="metric-val" id="sum-sec-count">2 Properties</span></div>
+          <div class="metric-row"><span>Total Security Value</span><span class="metric-val" id="sum-prop">$1,800,000</span></div>
+          <div class="metric-row"><span>Security Structure</span><span id="sum-struct"><span class="badge badge-blue">Cross-Collateralised</span></span></div>
+          <div class="metric-row"><span>Loan Facilities / Splits</span><span class="metric-val" id="sum-fac-count">2 Splits</span></div>
+          <div class="metric-row"><span>Total Requested Borrowing</span><span class="metric-val" id="sum-loan">$1,180,000</span></div>
+          <div class="metric-row"><span>Global / Aggregate LVR</span><span class="metric-val" id="sum-lvr">65.6%</span></div>
           <div class="metric-row"><span>LMI Required?</span><span id="sum-lmi"><span class="badge badge-green">No (≤ 80% LVR)</span></span></div>
-          <div class="metric-row"><span>Est. Monthly Repayment</span><span class="metric-val" id="sum-repay">$4,650</span></div>
-          <div class="metric-row"><span>DTI Ratio</span><span class="metric-val" id="sum-dti">5.5x</span></div>
+          <div class="metric-row"><span>Combined Monthly Repay</span><span class="metric-val" id="sum-repay">$7,160</span></div>
+          <div class="metric-row"><span>APRA Stress Repay (+3%)</span><span class="metric-val" id="sum-stress" style="color:var(--amber);">$9,620</span></div>
+          <div class="metric-row"><span>Total DTI Ratio</span><span class="metric-val" id="sum-dti">6.3x</span></div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:8px 0;" />
+          <div class="metric-row"><span>Net Non-Property Assets</span><span class="metric-val" id="sum-net">$307,000</span></div>
           <div class="metric-row"><span>Documents Uploaded</span><span id="sum-docs"><span class="badge badge-amber">0 / 4 Uploaded</span></span></div>
         </div>
       </div>
@@ -431,10 +452,15 @@
   <!-- STAGE 2: ORIGINATION -->
   <div id="stage-2" class="hidden">
     <div class="card">
-      <h2 class="plain">Risk, Legal &amp; Compliance Verification</h2>
+      <h2 class="plain">Risk, Legal &amp; Compliance Verification (Multi-Security &amp; Multi-Split)</h2>
       <p style="font-size:13px; color:var(--muted); margin-top:0;">
-        Review uploaded supporting documents and toggle each credit/compliance gate to simulate sign-off.
+        Credit assessment reviews individual security valuations, per-facility LVR/purpose, and aggregate APRA serviceability.
       </p>
+
+      <div class="sub-box" style="margin-bottom:16px;">
+        <h3>Deal Structure Breakdown</h3>
+        <div id="orig-deal-breakdown"></div>
+      </div>
 
       <div class="sub-box" style="margin-bottom:16px;">
         <h3>Supporting Document Package</h3>
@@ -459,16 +485,16 @@
 
       <div class="check-item">
         <div>
-          <strong>3. APRA Serviceability Stress Test (+3.0% Buffer)</strong>
-          <span>Assessed at 9.19% p.a. against combined net monthly surplus</span>
+          <strong>3. APRA Aggregate Serviceability Stress Test (+3.0% Buffer)</strong>
+          <span>Assessed across all loan splits at assessment rate against net monthly surplus</span>
         </div>
         <button type="button" class="btn-small btn-secondary" id="chk-apra" onclick="toggleCheck('apra')">Pending</button>
       </div>
 
       <div class="check-item">
         <div>
-          <strong>4. Security Property Valuation &amp; Title Check</strong>
-          <span>CoreLogic AVM / Physical valuation &amp; encumbrance search</span>
+          <strong>4. Multi-Security Property Valuations &amp; Title Encumbrance Searches</strong>
+          <span>CoreLogic AVM / Physical valuations &amp; mortgage priority checks across all securities</span>
         </div>
         <button type="button" class="btn-small btn-secondary" id="chk-val" onclick="toggleCheck('val')">Pending</button>
       </div>
@@ -490,41 +516,41 @@
   <div id="stage-3" class="hidden">
     <div class="grid-2">
       <div class="card">
-        <h2 class="plain">Home Loan Account &amp; PEXA Settlement</h2>
+        <h2 class="plain">Multi-Account Provisioning &amp; PEXA Settlement</h2>
+        <p style="font-size:13px; color:var(--muted); margin-top:0;">
+          Core banking generates a separate loan account number for each split facility and links eligible variable accounts to 100% Offset.
+        </p>
+
+        <div id="fulfill-accounts-table" style="margin-bottom:16px;"></div>
+
         <div class="check-item">
           <div>
-            <strong>1. Loan Offer Documents E-Signed</strong>
-            <span>Mortgage contract &amp; direct debit authority executed by all borrowers</span>
+            <strong>1. Master Loan Offer &amp; Multi-Security Mortgage Executed</strong>
+            <span>E-signed by all borrowers and guarantors/co-owners</span>
           </div>
           <span class="badge badge-green">Completed</span>
         </div>
         <div class="check-item">
           <div>
-            <strong>2. Core Banking Account Provisioned</strong>
-            <span>BSB: 062-000 | Loan Acc: 4829 1044 | Linked Offset: 4829 1052</span>
-          </div>
-          <span class="badge badge-green">Created</span>
-        </div>
-        <div class="check-item">
-          <div>
-            <strong>3. PEXA Workspace &amp; Settlement</strong>
-            <span>Solicitor sign-off, deposit transfer &amp; title registration scheduled</span>
+            <strong>2. PEXA Multi-Property Settlement Workspace</strong>
+            <span>Simultaneous settlement, discharge/refinance &amp; title registration scheduled</span>
           </div>
           <span id="pexa-badge" class="badge badge-amber">Ready to Settle</span>
         </div>
 
         <div class="btn-row">
           <button type="button" class="btn-secondary" onclick="goToStage(2)">← Back to Origination</button>
-          <button type="button" class="btn-success" id="btn-settle" onclick="completeSettlement()">Complete Settlement &amp; Activate Loan</button>
+          <button type="button" class="btn-success" id="btn-settle" onclick="completeSettlement()">Complete Settlement &amp; Activate All Facilities</button>
         </div>
       </div>
 
       <div class="card">
-        <h2 class="plain">Fulfillment Status</h2>
+        <h2 class="plain">Fulfillment Summary</h2>
         <div class="metric-row"><span>Borrowers</span><span class="metric-val" id="fulfill-borrowers">Liam Mitchell</span></div>
-        <div class="metric-row"><span>Loan Status</span><span id="final-status" class="badge badge-amber">Pre-Settlement</span></div>
-        <div class="metric-row"><span>BSB / Account</span><span class="metric-val">062-000 / 4829 1044</span></div>
-        <div class="metric-row"><span>Offset Linked</span><span class="metric-val">Yes (100% Offset)</span></div>
+        <div class="metric-row"><span>Facility Status</span><span id="final-status" class="badge badge-amber">Pre-Settlement</span></div>
+        <div class="metric-row"><span>Securities Registered</span><span class="metric-val" id="fulfill-sec-count">2 Properties</span></div>
+        <div class="metric-row"><span>Accounts Provisioned</span><span class="metric-val" id="fulfill-fac-count">2 Loan Splits</span></div>
+        <div class="metric-row"><span>Total Funded Amount</span><span class="metric-val" id="fulfill-total-loan">$1,180,000</span></div>
         <div class="metric-row"><span>Settlement Channel</span><span class="metric-val">PEXA</span></div>
       </div>
     </div>
@@ -535,18 +561,74 @@
   const checks = { kyc: false, credit: false, apra: false, val: false };
   const uploadedDocs = { id: null, income: null, bank: null, contract: null };
 
+  // Default Australian Multi-Security & Multi-Product Scenario
+  let securities = [
+    {
+      address: "42 Banksia St, Parramatta NSW 2150",
+      tenure: "Torrens Title (Freehold)",
+      occupancy: "Owner-Occupied",
+      status: "Existing Security (Refinance / Equity)",
+      value: 1050000
+    },
+    {
+      address: "18 Harbour View Rd, Wollongong NSW 2500",
+      tenure: "Strata Title",
+      occupancy: "Investment",
+      status: "New Purchase",
+      value: 750000
+    }
+  ];
+
+  let facilities = [
+    {
+      name: "Split 1 — Variable + 100% Offset",
+      product: "Standard Variable (6.19% p.a.)",
+      rate: 6.19,
+      purpose: "Owner-Occupied",
+      repaymentType: "Principal & Interest",
+      term: 30,
+      amount: 580000,
+      securityIdx: 0,
+      offset: true
+    },
+    {
+      name: "Split 2 — Fixed Investment",
+      product: "2-Year Fixed (5.99% p.a.)",
+      rate: 5.99,
+      purpose: "Investment",
+      repaymentType: "Interest Only (5 Yrs)",
+      term: 30,
+      amount: 600000,
+      securityIdx: 1,
+      offset: false
+    }
+  ];
+
   let assets = [
     { type: "Savings / Deposit Account", desc: "CBA GoalSaver", value: 210000 },
     { type: "Superannuation", desc: "AustralianSuper", value: 135000 }
   ];
 
   let liabilities = [
-    { type: "HECS-HELP Debt", lender: "ATO", balance: 28000, limitOrMonthly: 400 },
-    { type: "Credit Card", lender: "ANZ Rewards", balance: 10000, limitOrMonthly: 10000 }
+    { type: "HECS-HELP Debt", lender: "ATO", balance: 28000 },
+    { type: "Credit Card", lender: "ANZ Rewards", balance: 10000 }
   ];
 
   function fmtAUD(n) {
     return "$" + Number(n || 0).toLocaleString("en-AU", { maximumFractionDigits: 0 });
+  }
+
+  function calcMonthlyRepayment(amount, annualRatePct, termYears, repaymentType, bufferPct = 0) {
+    if (!amount || amount <= 0) return 0;
+    const effectiveRate = (annualRatePct + bufferPct) / 100;
+    // APRA standard: IO loans are stressed on P&I over remaining P&I term (e.g. 25 yrs)
+    if (repaymentType.startsWith("Interest Only") && bufferPct === 0) {
+      return (amount * effectiveRate) / 12;
+    }
+    const effectiveYears = repaymentType.startsWith("Interest Only") ? Math.max(termYears - 5, 1) : termYears;
+    const r = effectiveRate / 12;
+    const n = effectiveYears * 12;
+    return amount * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
   }
 
   function toggleCoBorrower() {
@@ -555,14 +637,161 @@
     updateSummary();
   }
 
+  /* --- SECURITIES RENDER & ACTIONS --- */
+  function renderSecurities() {
+    const container = document.getElementById("securityList");
+    container.innerHTML = securities.map((s, idx) => `
+      <div class="entity-card">
+        <div class="entity-header">
+          <span class="entity-title">Security #${idx + 1} — ${fmtAUD(s.value)}</span>${securities.length > 1 ? `<button type="button" class="btn-danger" onclick="removeSecurity(${idx})">Remove</button>` : ""}
+        </div>
+        <div class="entity-grid">
+          <div class="form-group" style="grid-column: 1 / 3;">
+            <label>Property Street Address</label>
+            <input type="text" value="${s.address}" oninput="securities[${idx}].address = this.value; renderFacilities(); updateSummary();" />
+          </div>
+          <div class="form-group">
+            <label>Estimated / Contract Value (AUD)</label>
+            <input type="number" value="${s.value}" oninput="securities[${idx}].value = Number(this.value); renderSecurities(); updateSummary();" />
+          </div>
+          <div class="form-group">
+            <label>Transaction Status</label>
+            <select onchange="securities[${idx}].status = this.value; updateSummary();">
+              <option ${s.status === "New Purchase" ? "selected" : ""}>New Purchase</option>
+              <option ${s.status === "Existing Security (Refinance / Equity)" ? "selected" : ""}>Existing Security (Refinance / Equity)</option>
+              <option ${s.status === "Construction / Off-the-Plan" ? "selected" : ""}>Construction / Off-the-Plan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Occupancy Type</label>
+            <select onchange="securities[${idx}].occupancy = this.value; updateSummary();">
+              <option ${s.occupancy === "Owner-Occupied" ? "selected" : ""}>Owner-Occupied</option>
+              <option ${s.occupancy === "Investment" ? "selected" : ""}>Investment</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Title / Tenure Type</label>
+            <select onchange="securities[${idx}].tenure = this.value">
+              <option ${s.tenure === "Torrens Title (Freehold)" ? "selected" : ""}>Torrens Title (Freehold)</option>
+              <option ${s.tenure === "Strata Title" ? "selected" : ""}>Strata Title</option>
+              <option ${s.tenure === "Community Title" ? "selected" : ""}>Community Title</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function addSecurity() {
+    securities.push({
+      address: `Lot ${securities.length + 1}, New Security Address NSW`,
+      tenure: "Torrens Title (Freehold)",
+      occupancy: "Investment",
+      status: "New Purchase",
+      value: 700000
+    });
+    renderSecurities();
+    renderFacilities();
+    updateSummary();
+  }
+
+  function removeSecurity(idx) {
+    securities.splice(idx, 1);
+    facilities.forEach(f => {
+      if (f.securityIdx >= securities.length) f.securityIdx = 0;
+    });
+    renderSecurities();
+    renderFacilities();
+    updateSummary();
+  }
+
+  /* --- FACILITIES / SPLITS RENDER & ACTIONS --- */
+  function renderFacilities() {
+    const container = document.getElementById("facilityList");
+    const secOptions = securities.map((s, i) => `<option value="${i}">Security #${i + 1}:${s.address.split(",")[0]}</option>`).join("");
+
+    container.innerHTML = facilities.map((f, idx) => `
+      <div class="entity-card">
+        <div class="entity-header">
+          <span class="entity-title">Facility / Split #${idx + 1}:${f.name} (${fmtAUD(f.amount)})</span>${facilities.length > 1 ? `<button type="button" class="btn-danger" onclick="removeFacility(${idx})">Remove</button>` : ""}
+        </div>
+        <div class="entity-grid">
+          <div class="form-group">
+            <label>Product Type</label>
+            <select onchange="updateFacilityProduct(${idx}, this.value)">
+              <option value="Standard Variable (6.19% p.a.)|6.19|true" ${f.product.startsWith("Standard Variable") ? "selected" : ""}>Standard Variable (6.19% p.a.)</option>
+              <option value="Basic Variable (6.04% p.a.)|6.04|false" ${f.product.startsWith("Basic Variable") ? "selected" : ""}>Basic Variable (6.04% p.a.)</option>
+              <option value="2-Year Fixed (5.99% p.a.)|5.99|false" ${f.product.startsWith("2-Year Fixed") ? "selected" : ""}>2-Year Fixed (5.99% p.a.)</option>
+              <option value="3-Year Fixed (6.09% p.a.)|6.09|false" ${f.product.startsWith("3-Year Fixed") ? "selected" : ""}>3-Year Fixed (6.09% p.a.)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Facility Limit / Amount (AUD)</label>
+            <input type="number" value="${f.amount}" oninput="facilities[${idx}].amount = Number(this.value); updateSummary();" />
+          </div>
+          <div class="form-group">
+            <label>Primary Security Link</label>
+            <select onchange="facilities[${idx}].securityIdx = Number(this.value); updateSummary();">
+              ${securities.map((s, i) => `<option value="${i}" ${f.securityIdx === i ? "selected" : ""}>Security #${i + 1}: ${s.address.split(",")[0]}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Loan Purpose (Tax / APRA)</label>
+            <select onchange="facilities[${idx}].purpose = this.value; updateSummary();">
+              <option ${f.purpose === "Owner-Occupied" ? "selected" : ""}>Owner-Occupied</option>
+              <option ${f.purpose === "Investment" ? "selected" : ""}>Investment</option>
+              <option ${f.purpose === "Equity Release / Debt Consolidation" ? "selected" : ""}>Equity Release / Debt Consolidation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Repayment Structure</label>
+            <select onchange="facilities[${idx}].repaymentType = this.value; updateSummary();">
+              <option ${f.repaymentType === "Principal & Interest" ? "selected" : ""}>Principal & Interest</option>
+              <option ${f.repaymentType === "Interest Only (5 Yrs)" ? "selected" : ""}>Interest Only (5 Yrs)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Loan Term &amp; Offset</label>
+            <select onchange="facilities[${idx}].offset = (this.value === 'true'); updateSummary();">
+              <option value="true" ${f.offset ? "selected" : ""}>30 Yrs — 100% Offset Linked</option>
+              <option value="false" ${!f.offset ? "selected" : ""}>30 Yrs — Redraw Only (No Offset)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function updateFacilityProduct(idx, val) {
+    const [prodName, rateStr, offsetStr] = val.split("|");
+    facilities[idx].product = prodName;
+    facilities[idx].name = `Split ${idx + 1} — ${prodName.split(" (")[0]}`; facilities[idx].rate = Number(rateStr); facilities[idx].offset = (offsetStr === "true"); renderFacilities(); updateSummary(); }  function addFacility() { const nextNum = facilities.length + 1; facilities.push({ name: `Split ${nextNum} — Standard Variable`,
+      product: "Standard Variable (6.19% p.a.)",
+      rate: 6.19,
+      purpose: "Investment",
+      repaymentType: "Principal & Interest",
+      term: 30,
+      amount: 250000,
+      securityIdx: 0,
+      offset: true
+    });
+    renderFacilities();
+    updateSummary();
+  }
+
+  function removeFacility(idx) {
+    facilities.splice(idx, 1);
+    renderFacilities();
+    updateSummary();
+  }
+
+  /* --- ASSETS & LIABILITIES --- */
   function renderAssets() {
-    const container = document.getElementById("assetList");
-    container.innerHTML = assets.map((a, idx) => `
+    document.getElementById("assetList").innerHTML = assets.map((a, idx) => `
       <div class="form-grid-3">
         <select onchange="assets[${idx}].type = this.value">
           <option ${a.type === "Savings / Deposit Account" ? "selected" : ""}>Savings / Deposit Account</option>
           <option ${a.type === "Superannuation" ? "selected" : ""}>Superannuation</option>
-          <option ${a.type === "Existing Property" ? "selected" : ""}>Existing Property</option>
           <option ${a.type === "Shares / Managed Funds" ? "selected" : ""}>Shares / Managed Funds</option>
           <option ${a.type === "Motor Vehicle" ? "selected" : ""}>Motor Vehicle</option>
         </select>
@@ -586,8 +815,7 @@
   }
 
   function renderLiabilities() {
-    const container = document.getElementById("liabilityList");
-    container.innerHTML = liabilities.map((l, idx) => `
+    document.getElementById("liabilityList").innerHTML = liabilities.map((l, idx) => `
       <div class="form-grid-3">
         <select onchange="liabilities[${idx}].type = this.value">
           <option ${l.type === "Credit Card" ? "selected" : ""}>Credit Card</option>
@@ -598,156 +826,3 @@
         <input type="text" placeholder="Lender" value="${l.lender}" oninput="liabilities[${idx}].lender = this.value" />
         <input type="number" placeholder="Balance (AUD)" value="${l.balance}" oninput="liabilities[${idx}].balance = Number(this.value); updateSummary()" />
         <button type="button" class="btn-danger" onclick="removeLiability(${idx})">✕</button>
-      </div>
-    `).join("");
-  }
-
-  function addLiabilityRow() {
-    liabilities.push({ type: "Credit Card", lender: "", balance: 0, limitOrMonthly: 0 });
-    renderLiabilities();
-    updateSummary();
-  }
-
-  function removeLiability(idx) {
-    liabilities.splice(idx, 1);
-    renderLiabilities();
-    updateSummary();
-  }
-
-  function handleFileUpload(key, input) {
-    if (input.files && input.files[0]) {
-      const fileName = input.files[0].name;
-      uploadedDocs[key] = fileName;
-      const pill = document.getElementById("doc-name-" + key);
-      pill.textContent = fileName;
-      pill.classList.remove("hidden");
-
-      const btn = document.getElementById("btn-doc-" + key);
-      btn.textContent = "Uploaded ✓";
-      btn.className = "btn-small btn-success";
-      updateSummary();
-    }
-  }
-
-  function updateSummary() {
-    const pName = document.getElementById("applicantName").value || "—";
-    const hasCo = document.getElementById("hasCoBorrower").checked;
-    const cName = document.getElementById("coName").value || "Co-Borrower";
-    const displayNames = hasCo ? `${pName} & ${cName}` : pName;
-
-    const pIncome = Number(document.getElementById("annualIncome").value) || 0;
-    const oIncome = Number(document.getElementById("otherIncome").value) || 0;
-    const cIncome = hasCo ? (Number(document.getElementById("coIncome").value) || 0) : 0;
-    const totalIncome = pIncome + oIncome + cIncome;
-
-    const totalExp =
-      (Number(document.getElementById("expLiving").value) || 0) +
-      (Number(document.getElementById("expHousing").value) || 0) +
-      (Number(document.getElementById("expInsurance").value) || 0) +
-      (Number(document.getElementById("expDebt").value) || 0);
-
-    const totalAssets = assets.reduce((sum, a) => sum + (Number(a.value) || 0), 0);
-    const totalLiab = liabilities.reduce((sum, l) => sum + (Number(l.balance) || 0), 0);
-    const netWorth = totalAssets - totalLiab;
-
-    const prop = Number(document.getElementById("propertyValue").value) || 1;
-    const loan = Number(document.getElementById("loanAmount").value) || 0;
-
-    const lvr = (loan / prop) * 100;
-    const dti = totalIncome > 0 ? (loan + totalLiab) / totalIncome : 0;
-
-    // Est. 30-year P&I monthly repayment at 6.19%
-    const r = 0.0619 / 12;
-    const n = 360;
-    const repay = loan * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-
-    document.getElementById("sum-name").textContent = displayNames;
-    document.getElementById("fulfill-borrowers").textContent = displayNames;
-    document.getElementById("sum-income").textContent = fmtAUD(totalIncome) + " / yr";
-    document.getElementById("sum-exp").textContent = fmtAUD(totalExp) + " / mo";
-    document.getElementById("sum-assets").textContent = fmtAUD(totalAssets);
-    document.getElementById("sum-liab").textContent = fmtAUD(totalLiab);
-    document.getElementById("sum-net").textContent = fmtAUD(netWorth);
-
-    document.getElementById("sum-loan").textContent = fmtAUD(loan);
-    document.getElementById("sum-prop").textContent = fmtAUD(prop);
-    document.getElementById("sum-lvr").textContent = lvr.toFixed(1) + "%";
-    document.getElementById("sum-repay").textContent = fmtAUD(repay);
-    document.getElementById("sum-dti").textContent = dti.toFixed(1) + "x";
-
-    const lmiEl = document.getElementById("sum-lmi");
-    lmiEl.innerHTML = lvr > 80
-      ? '<span class="badge badge-red">Yes (&gt; 80% LVR)</span>'
-      : '<span class="badge badge-green">No (≤ 80% LVR)</span>';
-
-    const docCount = Object.values(uploadedDocs).filter(Boolean).length;
-    const docEl = document.getElementById("sum-docs");
-    docEl.innerHTML = docCount === 4
-      ? '<span class="badge badge-green">4 / 4 Uploaded</span>'
-      : `<span class="badge badge-amber">${docCount} / 4 Uploaded</span>`;
-
-    // Sync doc list into Stage 2
-    const docLabels = {
-      id: "Photo ID",
-      income: "Income / Payslips",
-      bank: "Bank Statements",
-      contract: "Contract of Sale"
-    };
-    document.getElementById("orig-doc-summary").innerHTML = Object.entries(docLabels).map(([k, label]) => {
-      const file = uploadedDocs[k];
-      return `<div style="display:flex; justify-content:space-between; padding:4px 0;">
-        <span>${label}</span>
-        <span>${file ? `<strong style="color:var(--green);">✓ ${file}</strong>` : `<em style="color:var(--amber);">Not uploaded</em>`}</span>
-      </div>`;
-    }).join("");
-  }
-
-  function goToStage(num) {
-    [1, 2, 3].forEach(i => {
-      document.getElementById("stage-" + i).classList.toggle("hidden", i !== num);
-      const tab = document.getElementById("tab-" + i);
-      tab.classList.remove("active");
-      if (i === num) tab.classList.add("active");
-      if (i < num) tab.classList.add("completed");
-    });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function toggleCheck(key) {
-    checks[key] = !checks[key];
-    const btn = document.getElementById("chk-" + key);
-    if (checks[key]) {
-      btn.textContent = "Verified ✓";
-      btn.className = "btn-small btn-success";
-    } else {
-      btn.textContent = "Pending";
-      btn.className = "btn-small btn-secondary";
-    }
-
-    const done = Object.values(checks).filter(Boolean).length;
-    const status = document.getElementById("orig-status");
-    if (done === 4) {
-      status.textContent = "Unconditionally Approved (4/4)";
-      status.className = "badge badge-green";
-    } else {
-      status.textContent = `In Assessment (${done}/4 Verified)`;
-      status.className = "badge badge-amber";
-    }
-  }
-
-  function completeSettlement() {
-    document.getElementById("pexa-badge").textContent = "Settled ✓";
-    document.getElementById("pexa-badge").className = "badge badge-green";
-    document.getElementById("final-status").textContent = "Active Home Loan";
-    document.getElementById("final-status").className = "badge badge-green";
-    document.getElementById("btn-settle").textContent = "Loan Activated ✓";
-    document.getElementById("btn-settle").disabled = true;
-    document.getElementById("tab-3").classList.add("completed");
-  }
-
-  renderAssets();
-  renderLiabilities();
-  updateSummary();
-</script>
-</body>
-</html>
