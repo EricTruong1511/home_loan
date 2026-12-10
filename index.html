@@ -490,4 +490,264 @@
   <div id="stage-3" class="hidden">
     <div class="grid-2">
       <div class="card">
-        <h2 class="plain">
+        <h2 class="plain">Home Loan Account &amp; PEXA Settlement</h2>
+        <div class="check-item">
+          <div>
+            <strong>1. Loan Offer Documents E-Signed</strong>
+            <span>Mortgage contract &amp; direct debit authority executed by all borrowers</span>
+          </div>
+          <span class="badge badge-green">Completed</span>
+        </div>
+        <div class="check-item">
+          <div>
+            <strong>2. Core Banking Account Provisioned</strong>
+            <span>BSB: 062-000 | Loan Acc: 4829 1044 | Linked Offset: 4829 1052</span>
+          </div>
+          <span class="badge badge-green">Created</span>
+        </div>
+        <div class="check-item">
+          <div>
+            <strong>3. PEXA Workspace &amp; Settlement</strong>
+            <span>Solicitor sign-off, deposit transfer &amp; title registration scheduled</span>
+          </div>
+          <span id="pexa-badge" class="badge badge-amber">Ready to Settle</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="goToStage(2)">← Back to Origination</button>
+          <button type="button" class="btn-success" id="btn-settle" onclick="completeSettlement()">Complete Settlement &amp; Activate Loan</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="plain">Fulfillment Status</h2>
+        <div class="metric-row"><span>Borrowers</span><span class="metric-val" id="fulfill-borrowers">Liam Mitchell</span></div>
+        <div class="metric-row"><span>Loan Status</span><span id="final-status" class="badge badge-amber">Pre-Settlement</span></div>
+        <div class="metric-row"><span>BSB / Account</span><span class="metric-val">062-000 / 4829 1044</span></div>
+        <div class="metric-row"><span>Offset Linked</span><span class="metric-val">Yes (100% Offset)</span></div>
+        <div class="metric-row"><span>Settlement Channel</span><span class="metric-val">PEXA</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const checks = { kyc: false, credit: false, apra: false, val: false };
+  const uploadedDocs = { id: null, income: null, bank: null, contract: null };
+
+  let assets = [
+    { type: "Savings / Deposit Account", desc: "CBA GoalSaver", value: 210000 },
+    { type: "Superannuation", desc: "AustralianSuper", value: 135000 }
+  ];
+
+  let liabilities = [
+    { type: "HECS-HELP Debt", lender: "ATO", balance: 28000, limitOrMonthly: 400 },
+    { type: "Credit Card", lender: "ANZ Rewards", balance: 10000, limitOrMonthly: 10000 }
+  ];
+
+  function fmtAUD(n) {
+    return "$" + Number(n || 0).toLocaleString("en-AU", { maximumFractionDigits: 0 });
+  }
+
+  function toggleCoBorrower() {
+    const isChecked = document.getElementById("hasCoBorrower").checked;
+    document.getElementById("coBorrowerSection").classList.toggle("hidden", !isChecked);
+    updateSummary();
+  }
+
+  function renderAssets() {
+    const container = document.getElementById("assetList");
+    container.innerHTML = assets.map((a, idx) => `
+      <div class="form-grid-3">
+        <select onchange="assets[${idx}].type = this.value">
+          <option ${a.type === "Savings / Deposit Account" ? "selected" : ""}>Savings / Deposit Account</option>
+          <option ${a.type === "Superannuation" ? "selected" : ""}>Superannuation</option>
+          <option ${a.type === "Existing Property" ? "selected" : ""}>Existing Property</option>
+          <option ${a.type === "Shares / Managed Funds" ? "selected" : ""}>Shares / Managed Funds</option>
+          <option ${a.type === "Motor Vehicle" ? "selected" : ""}>Motor Vehicle</option>
+        </select>
+        <input type="text" placeholder="Institution / Note" value="${a.desc}" oninput="assets[${idx}].desc = this.value" />
+        <input type="number" placeholder="Value (AUD)" value="${a.value}" oninput="assets[${idx}].value = Number(this.value); updateSummary()" />
+        <button type="button" class="btn-danger" onclick="removeAsset(${idx})">✕</button>
+      </div>
+    `).join("");
+  }
+
+  function addAssetRow() {
+    assets.push({ type: "Savings / Deposit Account", desc: "", value: 0 });
+    renderAssets();
+    updateSummary();
+  }
+
+  function removeAsset(idx) {
+    assets.splice(idx, 1);
+    renderAssets();
+    updateSummary();
+  }
+
+  function renderLiabilities() {
+    const container = document.getElementById("liabilityList");
+    container.innerHTML = liabilities.map((l, idx) => `
+      <div class="form-grid-3">
+        <select onchange="liabilities[${idx}].type = this.value">
+          <option ${l.type === "Credit Card" ? "selected" : ""}>Credit Card</option>
+          <option ${l.type === "HECS-HELP Debt" ? "selected" : ""}>HECS-HELP Debt</option>
+          <option ${l.type === "Car / Personal Loan" ? "selected" : ""}>Car / Personal Loan</option>
+          <option ${l.type === "Existing Mortgage" ? "selected" : ""}>Existing Mortgage</option>
+        </select>
+        <input type="text" placeholder="Lender" value="${l.lender}" oninput="liabilities[${idx}].lender = this.value" />
+        <input type="number" placeholder="Balance (AUD)" value="${l.balance}" oninput="liabilities[${idx}].balance = Number(this.value); updateSummary()" />
+        <button type="button" class="btn-danger" onclick="removeLiability(${idx})">✕</button>
+      </div>
+    `).join("");
+  }
+
+  function addLiabilityRow() {
+    liabilities.push({ type: "Credit Card", lender: "", balance: 0, limitOrMonthly: 0 });
+    renderLiabilities();
+    updateSummary();
+  }
+
+  function removeLiability(idx) {
+    liabilities.splice(idx, 1);
+    renderLiabilities();
+    updateSummary();
+  }
+
+  function handleFileUpload(key, input) {
+    if (input.files && input.files[0]) {
+      const fileName = input.files[0].name;
+      uploadedDocs[key] = fileName;
+      const pill = document.getElementById("doc-name-" + key);
+      pill.textContent = fileName;
+      pill.classList.remove("hidden");
+
+      const btn = document.getElementById("btn-doc-" + key);
+      btn.textContent = "Uploaded ✓";
+      btn.className = "btn-small btn-success";
+      updateSummary();
+    }
+  }
+
+  function updateSummary() {
+    const pName = document.getElementById("applicantName").value || "—";
+    const hasCo = document.getElementById("hasCoBorrower").checked;
+    const cName = document.getElementById("coName").value || "Co-Borrower";
+    const displayNames = hasCo ? `${pName} & ${cName}` : pName;
+
+    const pIncome = Number(document.getElementById("annualIncome").value) || 0;
+    const oIncome = Number(document.getElementById("otherIncome").value) || 0;
+    const cIncome = hasCo ? (Number(document.getElementById("coIncome").value) || 0) : 0;
+    const totalIncome = pIncome + oIncome + cIncome;
+
+    const totalExp =
+      (Number(document.getElementById("expLiving").value) || 0) +
+      (Number(document.getElementById("expHousing").value) || 0) +
+      (Number(document.getElementById("expInsurance").value) || 0) +
+      (Number(document.getElementById("expDebt").value) || 0);
+
+    const totalAssets = assets.reduce((sum, a) => sum + (Number(a.value) || 0), 0);
+    const totalLiab = liabilities.reduce((sum, l) => sum + (Number(l.balance) || 0), 0);
+    const netWorth = totalAssets - totalLiab;
+
+    const prop = Number(document.getElementById("propertyValue").value) || 1;
+    const loan = Number(document.getElementById("loanAmount").value) || 0;
+
+    const lvr = (loan / prop) * 100;
+    const dti = totalIncome > 0 ? (loan + totalLiab) / totalIncome : 0;
+
+    // Est. 30-year P&I monthly repayment at 6.19%
+    const r = 0.0619 / 12;
+    const n = 360;
+    const repay = loan * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+
+    document.getElementById("sum-name").textContent = displayNames;
+    document.getElementById("fulfill-borrowers").textContent = displayNames;
+    document.getElementById("sum-income").textContent = fmtAUD(totalIncome) + " / yr";
+    document.getElementById("sum-exp").textContent = fmtAUD(totalExp) + " / mo";
+    document.getElementById("sum-assets").textContent = fmtAUD(totalAssets);
+    document.getElementById("sum-liab").textContent = fmtAUD(totalLiab);
+    document.getElementById("sum-net").textContent = fmtAUD(netWorth);
+
+    document.getElementById("sum-loan").textContent = fmtAUD(loan);
+    document.getElementById("sum-prop").textContent = fmtAUD(prop);
+    document.getElementById("sum-lvr").textContent = lvr.toFixed(1) + "%";
+    document.getElementById("sum-repay").textContent = fmtAUD(repay);
+    document.getElementById("sum-dti").textContent = dti.toFixed(1) + "x";
+
+    const lmiEl = document.getElementById("sum-lmi");
+    lmiEl.innerHTML = lvr > 80
+      ? '<span class="badge badge-red">Yes (&gt; 80% LVR)</span>'
+      : '<span class="badge badge-green">No (≤ 80% LVR)</span>';
+
+    const docCount = Object.values(uploadedDocs).filter(Boolean).length;
+    const docEl = document.getElementById("sum-docs");
+    docEl.innerHTML = docCount === 4
+      ? '<span class="badge badge-green">4 / 4 Uploaded</span>'
+      : `<span class="badge badge-amber">${docCount} / 4 Uploaded</span>`;
+
+    // Sync doc list into Stage 2
+    const docLabels = {
+      id: "Photo ID",
+      income: "Income / Payslips",
+      bank: "Bank Statements",
+      contract: "Contract of Sale"
+    };
+    document.getElementById("orig-doc-summary").innerHTML = Object.entries(docLabels).map(([k, label]) => {
+      const file = uploadedDocs[k];
+      return `<div style="display:flex; justify-content:space-between; padding:4px 0;">
+        <span>${label}</span>
+        <span>${file ? `<strong style="color:var(--green);">✓ ${file}</strong>` : `<em style="color:var(--amber);">Not uploaded</em>`}</span>
+      </div>`;
+    }).join("");
+  }
+
+  function goToStage(num) {
+    [1, 2, 3].forEach(i => {
+      document.getElementById("stage-" + i).classList.toggle("hidden", i !== num);
+      const tab = document.getElementById("tab-" + i);
+      tab.classList.remove("active");
+      if (i === num) tab.classList.add("active");
+      if (i < num) tab.classList.add("completed");
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function toggleCheck(key) {
+    checks[key] = !checks[key];
+    const btn = document.getElementById("chk-" + key);
+    if (checks[key]) {
+      btn.textContent = "Verified ✓";
+      btn.className = "btn-small btn-success";
+    } else {
+      btn.textContent = "Pending";
+      btn.className = "btn-small btn-secondary";
+    }
+
+    const done = Object.values(checks).filter(Boolean).length;
+    const status = document.getElementById("orig-status");
+    if (done === 4) {
+      status.textContent = "Unconditionally Approved (4/4)";
+      status.className = "badge badge-green";
+    } else {
+      status.textContent = `In Assessment (${done}/4 Verified)`;
+      status.className = "badge badge-amber";
+    }
+  }
+
+  function completeSettlement() {
+    document.getElementById("pexa-badge").textContent = "Settled ✓";
+    document.getElementById("pexa-badge").className = "badge badge-green";
+    document.getElementById("final-status").textContent = "Active Home Loan";
+    document.getElementById("final-status").className = "badge badge-green";
+    document.getElementById("btn-settle").textContent = "Loan Activated ✓";
+    document.getElementById("btn-settle").disabled = true;
+    document.getElementById("tab-3").classList.add("completed");
+  }
+
+  renderAssets();
+  renderLiabilities();
+  updateSummary();
+</script>
+</body>
+</html>
